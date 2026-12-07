@@ -1,91 +1,72 @@
 ---
-import { SEO } from "astro-seo";
 import Footer from "@components/footer.astro";
 import Navbar from "@components/navbar/navbar.astro";
 import "@fontsource/inter/variable.css";
 
 export interface Props {
-  title: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  lang?: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
+const SITE_NAME = "Megalogic";
+const DEFAULT_TITLE = "Megalogic - Accelerate Your Online Presence";
+const DEFAULT_DESCRIPTION =
+  "Megalogic offers on-demand app built with the latest technologies to accelerate your online presence. Contact us today to learn more!";
 
-const resolvedImageWithDomain = new URL(
-  "/opengraph.jpg",
-  Astro.site
-).toString();
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image = "/opengraph.jpg",
+  type = "website",
+  lang = "en",
+} = Astro.props;
 
-const { title } = Astro.props;
+// Live URLs have no trailing slash (megalogic.id/about), so canonical matches that.
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonicalURL = new URL(path, Astro.site).toString();
+const imageURL = new URL(image, Astro.site).toString();
+const pageTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE;
 
-const makeTitle = title ? title + " | " + "Megalogic" : "Megalogic";
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: "https://megalogic.id",
+  logo: new URL("/BLACK_LOGO.png", Astro.site).toString(),
+};
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/RAVEN_LOGOMARK.svg" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- <link rel="preload" as="image" href={src} alt="Hero" /> -->
-    <!-- <SEO
-      title={makeTitle}
-      description="Megalogic offers on-demand app built with the latest technologies to accelerate your online presence. Contact us today to learn more!"
-      canonical={canonicalURL}
-      twitter={{
-        creator: "@megalogic",
-        site: "@megalogic",
-        card: "summary_large_image",
-      }}
-      openGraph={{
-        basic: {
-          url: canonicalURL,
-          type: "website",
-          title: `Megalogic - Accelerate Your Online Presence`,
-          image: resolvedImageWithDomain,
-        },
-        image: {
-          alt: "Megalogic Homepage Screenshot",
-        },
-      }}
-    /> -->
-    <!-- Primary Meta Tags -->
-    <title>Megalogic - Accelerate Your Online Presence</title>
-    <meta name="title" content="Megalogic - Accelerate Your Online Presence" />
-    <meta
-      name="description"
-      content="Megalogic offers on-demand app built with the latest technologies to accelerate your online presence. Contact us today to learn more!"
-    />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://megalogic.id/" />
-    <meta
-      property="og:title"
-      content="Megalogic - Accelerate Your Online Presence"
-    />
-    <meta
-      property="og:description"
-      content="Megalogic offers on-demand app built with the latest technologies to accelerate your online presence. Contact us today to learn more!"
-    />
-    <meta property="og:image" content="https://megalogic.id/opengraph.jpg" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageURL} />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://megalogic.id/" />
-    <meta
-      property="twitter:title"
-      content="Megalogic - Accelerate Your Online Presence"
-    />
-    <meta
-      property="twitter:description"
-      content="Megalogic offers on-demand app built with the latest technologies to accelerate your online presence. Contact us today to learn more!"
-    />
-    <meta
-      property="twitter:image"
-      content="https://megalogic.id/opengraph.jpg"
-    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
     <Navbar />

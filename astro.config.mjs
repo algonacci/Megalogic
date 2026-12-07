@@ -6,6 +6,8 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://megalogic.id",
+  // Live URLs have no trailing slash; keep sitemap entries consistent with them.
+  trailingSlash: "never",
   integrations: [
     tailwind(),
     image({
