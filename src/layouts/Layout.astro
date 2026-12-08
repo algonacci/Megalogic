@@ -33,9 +33,12 @@ const pageTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE;
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://megalogic.id/#organization",
   name: SITE_NAME,
-  url: "https://megalogic.id",
+  url: "https://megalogic.id/",
   logo: new URL("/BLACK_LOGO.png", Astro.site).toString(),
+  email: "megalogic.id@gmail.com",
+  address: { "@type": "PostalAddress", addressCountry: "ID" },
 };
 ---
 
