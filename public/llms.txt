@@ -1,0 +1,16 @@
+# Megalogic
+
+> Software house Indonesia yang membuat aplikasi web, aplikasi mobile, dan landing page untuk startup dan bisnis.
+
+## Layanan dan halaman penting
+
+- [Beranda](https://megalogic.id/): Ringkasan layanan dan portofolio.
+- [Tentang Megalogic](https://megalogic.id/about)
+- [Harga](https://megalogic.id/pricing): Informasi konsultasi dan evaluasi proyek.
+- [Kontak](https://megalogic.id/contact)
+- [Blog](https://megalogic.id/blog)
+
+## Artikel blog
+
+- [Keuntungan Punya Website bagi UMKM](https://megalogic.id/blog/keuntungan-punya-website-bagi-umkm)
+- [UI/UX Design: Kunci Sukses Aplikasi Mobile](https://megalogic.id/blog/ui-ux-design-kunci-sukses-aplikasi-mobile)

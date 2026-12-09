@@ -37,6 +37,8 @@ const organization = {
   name: SITE_NAME,
   url: "https://megalogic.id/",
   logo: new URL("/BLACK_LOGO.png", Astro.site).toString(),
+  description: DEFAULT_DESCRIPTION,
+  parentOrganization: { "@id": "https://algonetwork.id/#organization" },
   email: "megalogic.id@gmail.com",
   address: { "@type": "PostalAddress", addressCountry: "ID" },
 };
