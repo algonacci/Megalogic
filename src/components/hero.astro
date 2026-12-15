@@ -2,6 +2,7 @@
 import { Picture } from "@astrojs/image/components";
 import heroImage from "assets/working-in-office.png";
 import Link from "@components/ui/link.astro";
+const { hasSolutions } = Astro.props;
 ---
 
 <main
@@ -29,10 +30,9 @@ import Link from "@components/ui/link.astro";
       daerah dan katalog tanah untuk agen properti.
     </p>
     <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      <Link
-        href="#portfolio"
-        class="flex gap-1 items-center justify-center">
-        Lihat proyek Megalogic
+      {hasSolutions && <Link href="#solusi">Pilih solusi untuk tim Anda</Link>}
+      <Link href="#portfolio" style="outline">
+        Lihat portofolio
       </Link>
     </div>
   </div>

@@ -7,7 +7,9 @@ import Hero from "@components/hero.astro";
 import Logos from "@components/logos.astro";
 import Layout from "@layouts/Layout.astro";
 import Portfolio from "@components/portfolio.astro";
+import { getSolutions } from "@utils/solutions";
 
+const solutions = await getSolutions();
 const posts = (await getCollection("blog", ({ data }) =>
   !data.draft && data.publishDate.getTime() < Date.now()
 )).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
@@ -15,7 +17,24 @@ const posts = (await getCollection("blog", ({ data }) =>
 
 <Layout title="Software House Jakarta untuk Web dan Mobile" lang="id">
   <Container>
-    <Hero />
+    <Hero hasSolutions={solutions.length > 0} />
+    {solutions.length > 0 && (
+      <section id="solusi" class="mt-8 mb-20 scroll-mt-8">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Solusi berdasarkan kebutuhan</h2>
+        <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+          {solutions.map(({ data, slug }) => (
+            <li class="border-t border-slate-200">
+              <a href={`/solusi/${slug}`} class="group block py-5 focus-visible:outline-offset-4">
+                <h3 class="text-xl font-semibold text-blue-800 underline decoration-1 underline-offset-4 group-hover:text-black">
+                  {data.label}
+                </h3>
+                <p class="mt-2 text-slate-700 leading-relaxed">{data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <Features />
     <Portfolio />
     <Logos />
