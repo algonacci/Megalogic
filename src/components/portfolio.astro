@@ -1,80 +1,32 @@
 ---
-const portfolioItems = [
-  {
-    name: "SCOPPI",
-    image_url: "portfolio/scoppi.png",
-    url: "https://scoppi.sukabumikota.go.id",
-  },
-  {
-    name: "Terrafarms",
-    image_url: "portfolio/terrafarms.webp",
-    url: "https://terrafarms.id",
-  },
-  {
-    name: "Travens",
-    image_url: "portfolio/travens-web.png",
-    url: "https://travens.id",
-  },
-  {
-    name: "Emas Estate",
-    image_url: "portfolio/emas-estate.png",
-    url: "https://emasestate.com",
-  },
-  {
-    name: "Blue Sarin",
-    image_url: "portfolio/blue-sarin.png",
-    url: "https://bluesarin.com",
-  },
-  {
-    name: "VAST",
-    image_url: "portfolio/vast.png",
-    url: "https://vastbali.com",
-  },
-  {
-    name: "File Converter",
-    image_url: "portfolio/mayar.png",
-    url: "https://app.mayar.id/tools",
-  },
-  {
-    name: "LPPOM MUI",
-    image_url: "portfolio/lppom-mui.png",
-    url: "https://play.google.com/store/apps/details?id=org.halalmui.app",
-  },
-  {
-    name: "Travens Mobile",
-    image_url: "portfolio/travens-mobile.png",
-    url: "https://travens.id",
-  },
-];
+import { portfolio } from "../data/portfolio";
 ---
 
-<div class="mt-16 md:mt-0" id="portfolio">
-  <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight mt-16">
-    Explore Our Portfolio
+<section id="portfolio" class="mt-16 scroll-mt-8">
+  <h2 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
+    Portofolio Megalogic
   </h2>
   <p class="text-lg mt-4 text-slate-600">
-    Check out some of our recent projects below.
+    Pilih proyek untuk melihat tampilan web atau aplikasi dalam ukuran penuh.
   </p>
-</div>
-
-<div class="grid sm:grid-cols-2 md:grid-cols-3 mt-10 gap-16">
-  {
-    portfolioItems.map((item) => (
-      <div class="bg-white shadow-md p-4 rounded-lg">
-        <img
-          src={item.image_url}
-          alt={item.name}
-          class="w-full h-48 object-cover rounded-lg mb-4"
-        />
-        <h3 class="font-semibold text-lg mb-2">{item.name}</h3>
-        <a
-          href={item.url}
-          class="text-primary hover:underline"
-          target="_blank"
-          rel="noopener noreferrer">
-          View Project
+  <ul class="grid sm:grid-cols-2 md:grid-cols-3 mt-10 gap-x-8 gap-y-10">
+    {Object.values(portfolio).map(({ image, name, alt }) => (
+      <li>
+        <a class="group block rounded-lg focus-visible:outline-offset-4" href={image}>
+          <img
+            src={image}
+            alt={alt}
+            width="480"
+            height="270"
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-video object-contain rounded-lg border border-slate-200"
+          />
+          <span class="inline-flex min-h-[44px] items-center font-semibold text-lg text-slate-800 underline underline-offset-4 group-hover:text-blue-800">
+            {name}
+          </span>
         </a>
-      </div>
-    ))
-  }
-</div>
+      </li>
+    ))}
+  </ul>
+</section>
