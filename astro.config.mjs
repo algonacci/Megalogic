@@ -18,6 +18,7 @@ const lastModified = {
   "/solusi/aplikasi-pemerintah-daerah": "2026-12-15",
   "/solusi/aplikasi-agritech": "2026-12-15",
   "/solusi/aplikasi-sertifikasi-dan-layanan-publik": "2026-12-15",
+  "/solusi/website-properti": "2026-12-15",
   "/contact": "2026-12-15",
   "/pricing": "2026-12-15",
 };
