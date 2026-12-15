@@ -28,6 +28,7 @@
 - [Tahapan Pembuatan Aplikasi Mobile untuk Bisnis](https://megalogic.id/blog/tahapan-pembuatan-aplikasi-mobile)
 - [Website untuk UMKM atau Marketplace?](https://megalogic.id/blog/website-untuk-umkm-atau-marketplace)
 - [Menyiapkan Aplikasi Usulan Warga untuk Pemda](https://megalogic.id/blog/menyiapkan-aplikasi-usulan-warga)
+- [Fitur Aplikasi Pertanian untuk Catatan Kebun](https://megalogic.id/blog/fitur-aplikasi-pertanian-untuk-kebun)
 
 ## Profil resmi
 

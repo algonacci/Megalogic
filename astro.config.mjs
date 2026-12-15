@@ -23,6 +23,7 @@ const lastModified = {
   "/solusi/landing-page": "2026-12-15",
   "/solusi/integrasi-api-dan-sistem": "2026-12-15",
   "/blog/menyiapkan-aplikasi-usulan-warga": "2026-12-15",
+  "/blog/fitur-aplikasi-pertanian-untuk-kebun": "2026-12-15",
   "/contact": "2026-12-15",
   "/pricing": "2026-12-15",
 };
