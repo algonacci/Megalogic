@@ -1,0 +1,134 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Container from "@components/container.astro";
+import Link from "@components/ui/link.astro";
+import Layout from "@layouts/Layout.astro";
+import { getSolutions } from "@utils/solutions";
+import { getPublishedPosts } from "@utils/posts";
+import { portfolio } from "../../data/portfolio";
+
+export async function getStaticPaths() {
+  return (await getSolutions()).map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"solusi">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { title, description, intro, label, project, evidence, source, preparation, faq } = entry.data;
+const example = portfolio[project];
+const guide = (await getPublishedPosts()).find((post) => post.data.solution === entry.slug);
+const home = new URL("/", Astro.site).href;
+const url = new URL(`/solusi/${entry.slug}`, home).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: title,
+      serviceType: label,
+      description,
+      url,
+      provider: {
+        "@type": "Organization",
+        "@id": `${home}#organization`,
+        name: "Megalogic",
+        url: home,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Beranda", item: home },
+        { "@type": "ListItem", position: 2, name: label, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} image={example.image} lang="id">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  <Container>
+    <div class="mx-auto max-w-6xl">
+      <nav aria-label="Jejak halaman" class="my-8 flex flex-wrap items-center gap-x-3 text-sm text-slate-700">
+        <a href="/" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-black">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{label}</span>
+      </nav>
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h1 class="text-4xl font-bold tracking-tight leading-tight sm:text-5xl sm:leading-tight">{title}</h1>
+          <p class="mt-5 text-lg leading-relaxed text-slate-700">{intro}</p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/contact">Bahas kebutuhan proyek</Link>
+            <Link href="/pricing" style="outline">Biaya konsultasi</Link>
+          </div>
+        </div>
+        <figure>
+          <a href={example.image} class="group block text-blue-800 hover:text-black">
+            <img src={example.image} alt={example.alt} width={project === "terrafarms" ? 1200 : 1920}
+              height={project === "terrafarms" ? 628 : 1080} fetchpriority="high"
+              class="w-full h-auto rounded-lg border border-slate-200" />
+            <span class="mt-1 inline-flex items-center min-h-[44px] font-semibold underline underline-offset-4">
+              Lihat tampilan {example.name}
+            </span>
+          </a>
+          <figcaption class="text-sm leading-relaxed text-slate-700">
+            {evidence}
+            {source && (
+              <a class="block mt-2 text-blue-800 hover:text-black underline underline-offset-4" href={source.url}>
+                {source.label}
+              </a>
+            )}
+          </figcaption>
+        </figure>
+      </div>
+      <div class="mt-14 border-t border-slate-200 pt-10">
+        <article class="mx-auto max-w-3xl prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 hover:prose-a:text-black">
+          <Content />
+          {guide && <p>Baca juga <a href={`/blog/${guide.slug}`}>{guide.data.title}</a>.</p>}
+          <h2>Persiapan dan konsultasi proyek</h2>
+          <p>{preparation}</p>
+          <p>
+            Mulai dengan <a href="/contact">menghubungi Megalogic</a>. Tim kami menyediakan
+            evaluasi proyek gratis lewat chat. Jika Anda memerlukan analisis terperinci
+            dan dokumen kebutuhan produk, tersedia konsultasi video.
+            Lihat <a href="/pricing">biaya dan isi setiap pilihan konsultasi</a>.
+          </p>
+          <p>
+            Untuk proyek khusus, sepakati ruang lingkup dan harga pengerjaan dengan tim.
+            Selama pengembangan, Anda dapat memantau kemajuan bersama manajer proyek.
+          </p>
+        </article>
+        <section id="faq" class="mt-12 mx-auto max-w-3xl">
+          <h2 class="mb-5 text-2xl font-bold tracking-tight">Tanya jawab seputar proyek</h2>
+          {faq.map(({ question, answer }) => (
+            <details class="border-t border-slate-300">
+              <summary class="py-5 cursor-pointer font-semibold hover:text-blue-800">{question}</summary>
+              <p class="pb-6 text-slate-700 leading-relaxed">{answer}</p>
+            </details>
+          ))}
+          <a class="mt-6 inline-flex min-h-[44px] items-center text-blue-800 hover:text-black underline underline-offset-4" href="/#solusi">
+            Lihat semua solusi Megalogic
+          </a>
+        </section>
+      </div>
+    </div>
+  </Container>
+</Layout>

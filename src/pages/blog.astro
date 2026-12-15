@@ -1,102 +1,60 @@
 ---
-import { getCollection } from "astro:content";
 import { Picture } from "@astrojs/image/components";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
+import { formatDate, getPublishedPosts } from "@utils/posts";
 
-const allEntries = await getCollection("blog");
-console.log("System Time:", new Date().getTime());
-
-// Offset untuk UTC+7 dalam milidetik (7 jam * 60 menit * 60 detik * 1000 milidetik)
-const offset = 7 * 60 * 60 * 1000;
-
-const publishedBlogEntries = allEntries.filter(({ data }) => {
-  return (
-    !data.draft &&
-    new Date(data.publishDate).getTime() < new Date().getTime()
-  );
-});
-
-console.log("Filtered Entries:", publishedBlogEntries);
-
-publishedBlogEntries.sort((a, b) => {
-  return (
-    new Date(b.data.publishDate).getTime() -
-    new Date(a.data.publishDate).getTime()
-  );
-});
-
-console.log("System Time:", new Date(1696350535336).toISOString());
-allEntries.forEach(entry => {
-  console.log("Publish Date:", entry.data.publishDate);
-  console.log("Calculated Publish Date:", new Date(entry.data.publishDate).getTime() + offset);
-});
-
+const posts = await getPublishedPosts();
 ---
 
 <Layout
-  title="Blog"
-  description="Articles from Megalogic about websites, UI/UX design and digital tools for Indonesian businesses and UMKM.">
+  title="Blog Pengembangan Website dan Aplikasi"
+  description="Panduan menyusun kebutuhan website dan aplikasi, menilai biaya, serta menguji desain bersama pengguna. Baca contoh untuk bisnis dan UMKM."
+  lang="id">
   <Container>
-    <Sectionhead>
-      <Fragment slot="title">Our Blog</Fragment>
-      <Fragment slot="desc">
-        We write about building things with technology and thoughts going on our
-        mind.
-      </Fragment>
-    </Sectionhead>
-    <main class="mt-16">
-      <ul class="grid gap-16 max-w-4xl mx-auto">
-        {
-          publishedBlogEntries.map((blogPostEntry, index) => (
-            <li>
-              <a href={`/blog/${blogPostEntry.slug}`}>
-                <div class="grid md:grid-cols-2 gap-5 md:gap-10 items-center">
-                  <Picture
-                    src={blogPostEntry.data.image.src}
-                    alt={blogPostEntry.data.image.alt}
-                    sizes="(max-width: 800px) 100vw, 800px"
-                    widths={[200, 400, 800]}
-                    aspectRatio="16:9"
-                    background="#ffffff"
-                    fit="cover"
-                    position="center"
-                    loading={index <= 2 ? "eager" : "lazy"}
-                    decoding={index <= 2 ? "sync" : "async"}
-                    class="w-full rounded-md"
-                  />
-                  <div>
-                    <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
-                      {blogPostEntry.data.category}
-                    </span>
-
-                    <h2 class="text-3xl font-semibold leading-snug tracking-tight mt-1 ">
-                      {blogPostEntry.data.title}
-                    </h2>
-
-                    <div class="flex gap-2 mt-3">
-                      <span class="text-gray-400">
-                        {blogPostEntry.data.author}
-                      </span>
-                      <span class="text-gray-400">• </span>
-                      <time
-                        class="text-gray-400"
-                        datetime={new Date(
-                          blogPostEntry.data.publishDate,
-                        ).toISOString()}>
-                        {new Date(
-                          blogPostEntry.data.publishDate,
-                        ).toDateString()}
-                      </time>
-                    </div>
-                  </div>
+    <section aria-label="Daftar artikel">
+      <Sectionhead>
+        <Fragment slot="title">Blog Megalogic</Fragment>
+        <Fragment slot="desc">Panduan merencanakan website dan aplikasi untuk bisnis Anda.</Fragment>
+      </Sectionhead>
+      <ul class="mt-16 grid gap-16 max-w-4xl mx-auto">
+        {posts.map(({ slug, data }, index) => (
+          <li>
+            <a href={`/blog/${slug}`} class="group grid md:grid-cols-2 gap-5 md:gap-10 items-center focus-visible:outline-offset-4">
+              {data.credit ? (
+                <img src={data.image.src} alt={data.image.alt} width="800" height="450"
+                  loading={index < 2 ? "eager" : "lazy"} class="w-full h-auto rounded-md" />
+              ) : (
+                <Picture
+                  src={data.image.src}
+                  alt={data.image.alt}
+                  sizes="(max-width: 800px) 100vw, 800px"
+                  widths={[200, 400, 800]}
+                  aspectRatio="16:9"
+                  background="#ffffff"
+                  fit="cover"
+                  position="center"
+                  loading={index <= 2 ? "eager" : "lazy"}
+                  decoding={index <= 2 ? "sync" : "async"}
+                  class="w-full rounded-md"
+                />
+              )}
+              <div>
+                <span class="text-blue-800 text-sm font-medium">{data.category}</span>
+                <h2 class="text-3xl font-semibold leading-snug tracking-tight mt-1 group-hover:underline">
+                  {data.title}
+                </h2>
+                <div class="flex flex-wrap gap-2 mt-3 text-gray-700">
+                  <span>{data.author}</span>
+                  <span aria-hidden="true">•</span>
+                  <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
                 </div>
-              </a>
-            </li>
-          ))
-        }
+              </div>
+            </a>
+          </li>
+        ))}
       </ul>
-    </main>
+    </section>
   </Container>
 </Layout>

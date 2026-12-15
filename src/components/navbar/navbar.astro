@@ -1,90 +1,54 @@
 ---
 import Container from "@components/container.astro";
-import Link from "@components/ui/link.astro";
-import Dropdown from "./dropdown.astro";
-import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
+import { getSolutions } from "@utils/solutions";
 
-const menuitems = [
-  // {
-  //   title: "Features",
-  //   path: "#",
-  //   children: [
-  //     { title: "Frontend", path: "#" },
-  //     { title: "Backend", path: "#" },
-  //     { title: "Mobile", path: "#" },
-  //     { title: "Wordpress", path: "#" },
-  //   ],
-  // },
-  {
-    title: "About",
-    path: "/about",
-  },
-  {
-    title: "Pricing",
-    path: "/pricing",
-  },
-  {
-    title: "Blog",
-    path: "/blog",
-  },
-  {
-    title: "Contact",
-    path: "/contact",
-  },
+const solutions = await getSolutions();
+const links = [
+  ...(solutions.length ? [{ title: "Solusi", path: "/#solusi" }] : []),
+  { title: "Tentang", path: "/about" },
+  { title: "Biaya konsultasi", path: "/pricing" },
+  { title: "Blog", path: "/blog" },
+  { title: "Kontak", path: "/contact" },
 ];
 ---
 
 <Container>
-  <header class="flex flex-col lg:flex-row justify-between items-center my-5">
-    <Astronav>
-      <div class="flex w-full lg:w-auto items-center justify-between">
-        <a href="/" class="text-lg">
-          <!-- <span class="font-bold text-slate-800">Mega</span><span
-            class="text-slate-500">logic</span
-          > -->
-          <img src="/BLACK_LOGO.svg" alt="Megalogic" width="200" />
-        </a>
-        <div class="block lg:hidden">
-          <MenuIcon class="w-4 h-4 text-gray-800" />
-        </div>
-      </div>
-      <MenuItems class="hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0">
-        <ul class="flex flex-col lg:flex-row lg:gap-3">
-          {
-            menuitems.map((item, index) => (
-              <>
-                {item.children && (
-                  <Dropdown
-                    title={item.title}
-                    children={item.children}
-                    lastItem={index === menuitems.length - 1}
-                  />
-                )}
-
-                {!item.children && (
-                  <li>
-                    <a
-                      href={item.path}
-                      class="flex lg:px-3 py-2 text-gray-600 hover:text-gray-900">
-                      {item.title}
-                    </a>
-                  </li>
-                )}
-              </>
-            ))
-          }
-        </ul>
-        <!-- <div class="lg:hidden flex items-center mt-3 gap-4">
-          <Link href="#" style="muted" block size="md">Log in</Link>
-          <Link href="#" size="md" block>Sign up</Link>
-        </div> -->
-      </MenuItems>
-    </Astronav>
-    <!-- <div>
-      <div class="hidden lg:flex items-center gap-4">
-        <a href="#">Log in</a>
-        <Link href="#" size="md">Sign up</Link>
-      </div>
-    </div> -->
+  <header lang="id" class="flex flex-wrap items-center justify-between gap-3 my-5">
+    <a href="/" class="flex min-h-[44px] items-center">
+      <img src="/BLACK_LOGO.svg" alt="Megalogic" width="200" height="38" class="w-40 sm:w-[200px] h-auto" />
+    </a>
+    <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu-links"
+      class="peer lg:hidden min-h-[44px] px-3 rounded border border-slate-500 hover:bg-slate-100">
+      Menu
+    </button>
+    <nav id="menu-links" aria-label="Utama" class="hidden peer-aria-expanded:block w-full lg:block lg:w-auto">
+      <ul class="lg:flex lg:gap-3">
+        {links.map(({ title, path }) => (
+          <li>
+            <a href={path} class="flex items-center min-h-[44px] lg:px-3 text-slate-700 hover:text-black hover:underline">
+              {title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </header>
 </Container>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>("#menu-toggle");
+  const links = document.querySelector<HTMLElement>("#menu-links");
+  if (menu && links) {
+    const close = () => menu.setAttribute("aria-expanded", "false");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+    });
+    links.addEventListener("click", close);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        close();
+        menu.focus();
+      }
+    });
+  }
+</script>

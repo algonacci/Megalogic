@@ -2,49 +2,38 @@
 import { Picture } from "@astrojs/image/components";
 import heroImage from "assets/working-in-office.png";
 import Link from "@components/ui/link.astro";
+const { hasSolutions } = Astro.props;
 ---
 
-<main
-  class="grid lg:grid-cols-2 place-items-center pt-16 pb-8 md:pt-12 md:pb-24">
-  <div class="py-6 md:order-1 hidden md:block">
+<section
+  class="grid lg:grid-cols-2 gap-x-12 items-center pt-8 pb-8 lg:pb-14">
+  <div class="py-6 lg:order-1 hidden lg:block">
     <Picture
       src={heroImage}
-      alt="Astronaut in the air"
+      alt=""
       widths={[200, 400, 600]}
       aspectRatio="4:3"
       sizes="(max-width: 800px) 100vw, 620px"
       loading="eager"
+      fetchpriority="high"
       format="avif"
     />
   </div>
   <div>
     <h1
-      class="text-5xl lg:text-6xl xl:text-7xl font-bold lg:tracking-tight xl:tracking-tighter">
-      The Next Dream App, Powered by Megalogic
+      class="text-4xl leading-tight sm:text-5xl sm:leading-tight xl:text-6xl xl:leading-tight font-bold tracking-tight">
+      Aplikasi web dan mobile sesuai alur kerja Anda
     </h1>
     <p class="text-lg mt-4 text-slate-600 max-w-xl">
-      Megalogic is the premier software house for startups, marketing websites,
-      and landing pages. Our team of experts can help you build a professional
-      and effective website to promote your brand and achieve your business
-      goals
+      Megalogic adalah software house di Jakarta Barat. Kami membuat aplikasi
+      sesuai kebutuhan pengguna, seperti kanal usulan warga untuk pemerintah
+      daerah dan katalog tanah untuk agen properti.
     </p>
     <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      <Link
-        href="#features"
-        class="flex gap-1 items-center justify-center"
-        rel="noopener">
-        Get to know
+      {hasSolutions && <Link href="#solusi">Pilih solusi untuk tim Anda</Link>}
+      <Link href="#portfolio" style="outline">
+        Lihat portofolio
       </Link>
-      <!-- <Link
-        size="lg"
-        style="outline"
-        rel="noopener"
-        href="https://github.com/surjithctly/astroship"
-        class="flex gap-1 items-center justify-center"
-        target="_blank">
-        <Icon class="text-black w-4 h-4" name="bx:bxl-github" />
-        GitHub Repo
-      </Link> -->
     </div>
   </div>
-</main>
+</section>

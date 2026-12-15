@@ -10,6 +10,16 @@
 - [Kontak](https://megalogic.id/contact)
 - [Blog](https://megalogic.id/blog)
 
+## Solusi
+
+- [Aplikasi pemerintah daerah](https://megalogic.id/solusi/aplikasi-pemerintah-daerah)
+- [Aplikasi pertanian](https://megalogic.id/solusi/aplikasi-agritech)
+- [Aplikasi mobile untuk lembaga](https://megalogic.id/solusi/aplikasi-sertifikasi-dan-layanan-publik)
+- [Website properti](https://megalogic.id/solusi/website-properti)
+- [Aplikasi travel dan pemesanan](https://megalogic.id/solusi/aplikasi-travel-dan-booking)
+- [Landing page untuk bisnis](https://megalogic.id/solusi/landing-page)
+- [Integrasi sistem](https://megalogic.id/solusi/integrasi-api-dan-sistem)
+
 ## Artikel blog
 
 - [Keuntungan Punya Website bagi UMKM](https://megalogic.id/blog/keuntungan-punya-website-bagi-umkm)
@@ -17,6 +27,9 @@
 - [Biaya Pembuatan Website Company Profile](https://megalogic.id/blog/biaya-pembuatan-website-company-profile)
 - [Tahapan Pembuatan Aplikasi Mobile untuk Bisnis](https://megalogic.id/blog/tahapan-pembuatan-aplikasi-mobile)
 - [Website untuk UMKM atau Marketplace?](https://megalogic.id/blog/website-untuk-umkm-atau-marketplace)
+- [Menyiapkan Aplikasi Usulan Warga untuk Pemda](https://megalogic.id/blog/menyiapkan-aplikasi-usulan-warga)
+- [Fitur Aplikasi Pertanian untuk Catatan Kebun](https://megalogic.id/blog/fitur-aplikasi-pertanian-untuk-kebun)
+- [Merancang Fitur Pencarian di Aplikasi Lembaga](https://megalogic.id/blog/merancang-pencarian-aplikasi-lembaga)
 
 ## Profil resmi
 

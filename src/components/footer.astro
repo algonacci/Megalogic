@@ -1,5 +1,28 @@
-<footer class="my-20">
-  <p class="text-center text-sm text-slate-500">
+---
+import { getSolutions } from "@utils/solutions";
+const solutions = await getSolutions();
+---
+
+<footer class="my-16 px-5">
+  {solutions.length > 0 && (
+    <nav lang="id" aria-label="Solusi Megalogic" class="max-w-5xl mx-auto mb-6 border-y border-slate-200 py-5">
+      <h2 class="text-center font-semibold">Solusi Megalogic</h2>
+      <ul class="mt-2 flex flex-wrap justify-center gap-x-6">
+        {solutions.map(({ slug, data }) => (
+          <li>
+            <a href={`/solusi/${slug}`} class="inline-flex min-h-[44px] items-center text-sm text-slate-700 underline underline-offset-4 hover:text-black">
+              {data.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <p lang="id" class="text-center">
+    <a class="inline-flex min-h-[44px] items-center text-slate-700 underline underline-offset-4 hover:text-black"
+      href="https://algonetwork.id/">Bagian dari Algo Network Indonesia</a>
+  </p>
+  <p lang="en" class="text-center text-sm text-slate-600">
     Copyright © {new Date().getFullYear()} <span class="font-bold text-slate-800">Mega</span><span
     class="text-slate-500">logic</span
   >. All rights reserved.

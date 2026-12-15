@@ -18,7 +18,7 @@ const pricing = [
     ],
     button: {
       text: "Get Started",
-      link: "https://api.whatsapp.com/send?phone=6282125609413&amp;text=Halo, dengan Admin Megalogic.id? Saya ingin konsultasi perihal proyek web/aplikasi saya.",
+      link: "https://api.whatsapp.com/send?phone=6282125609413&text=Halo, dengan Admin Megalogic.id? Saya ingin konsultasi perihal proyek web/aplikasi saya.",
     },
   },
   {
@@ -34,7 +34,7 @@ const pricing = [
     ],
     button: {
       text: "Get Started",
-      link: "https://api.whatsapp.com/send?phone=6282125609413&amp;text=Halo, dengan Admin Megalogic.id? Saya ingin konsultasi perihal proyek web/aplikasi saya via video call.",
+      link: "https://api.whatsapp.com/send?phone=6282125609413&text=Halo, dengan Admin Megalogic.id? Saya ingin konsultasi perihal proyek web/aplikasi saya via video call.",
     },
   },
   {
@@ -50,15 +50,15 @@ const pricing = [
     ],
     button: {
       text: "Contact Us",
-      link: "https://api.whatsapp.com/send?phone=6282125609413&amp;text=Halo, dengan Admin Megalogic.id? Saya ingin dibantu membuat website / aplikasi untuk proyek saya",
+      link: "https://api.whatsapp.com/send?phone=6282125609413&text=Halo, dengan Admin Megalogic.id? Saya ingin dibantu membuat website / aplikasi untuk proyek saya",
     },
   },
 ];
 ---
 
 <Layout
-  title="Pricing"
-  description="Megalogic pricing for app and website development, starting with a free consultation and project evaluation via chat.">
+  title="Biaya Konsultasi Website dan Aplikasi"
+  description="Konsultasi dan evaluasi proyek lewat chat gratis. Konsultasi video Rp150.000 mencakup analisis dan dokumen kebutuhan. Harga proyek dibahas terpisah.">
   <Container>
     <Sectionhead>
       <Fragment slot="title">Pricing</Fragment>
@@ -67,7 +67,7 @@ const pricing = [
       >
     </Sectionhead>
 
-    <div class="grid md:grid-cols-3 gap-10 mx-auto max-w-screen-lg mt-12">
+    <div class="grid lg:grid-cols-3 gap-10 mx-auto max-w-screen-lg mt-12">
       {pricing.map((item) => <Pricing plan={item} />)}
     </div>
   </Container>
