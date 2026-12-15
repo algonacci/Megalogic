@@ -18,6 +18,7 @@
 - [Website properti](https://megalogic.id/solusi/website-properti)
 - [Aplikasi travel dan pemesanan](https://megalogic.id/solusi/aplikasi-travel-dan-booking)
 - [Landing page untuk bisnis](https://megalogic.id/solusi/landing-page)
+- [Integrasi sistem](https://megalogic.id/solusi/integrasi-api-dan-sistem)
 
 ## Artikel blog
 
