@@ -2,11 +2,15 @@
 import Container from "@components/container.astro";
 import Cta from "@components/cta.astro";
 import Features from "@components/features.astro";
-import Footer from "@components/footer.astro";
+import { getCollection } from "astro:content";
 import Hero from "@components/hero.astro";
 import Logos from "@components/logos.astro";
 import Layout from "@layouts/Layout.astro";
 import Portfolio from "@components/portfolio.astro";
+
+const posts = (await getCollection("blog", ({ data }) =>
+  !data.draft && data.publishDate.getTime() < Date.now()
+)).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 ---
 
 <Layout title="">
@@ -16,5 +20,12 @@ import Portfolio from "@components/portfolio.astro";
     <Portfolio />
     <Logos />
     <Cta />
+    <nav aria-label="Latest blog posts" class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
+      {posts.slice(0, 5).map((post) => (
+        <a class="text-slate-700 underline underline-offset-4 hover:text-black" href={`/blog/${post.slug}`}>
+          {post.data.title}
+        </a>
+      ))}
+    </nav>
   </Container>
 </Layout>

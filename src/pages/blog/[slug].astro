@@ -16,15 +16,42 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 
-// First paragraph of the post body as meta description.
-const description =
-  entry.body
-    .replace(/^import .*$/gm, "")
-    .replace(/<[^>]+>|[#*_>`\[\]]|\(https?:[^)]*\)/g, "")
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s+/g, " ").trim())
-    .find((p) => p.length > 60)
-    ?.slice(0, 160) ?? undefined;
+const description = entry.data.snippet;
+
+const home = new URL("/", Astro.site).href;
+const blog = new URL("/blog", Astro.site).href;
+const url = `${blog}/${entry.slug}`;
+const published = entry.data.publishDate.toISOString().slice(0, 10);
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: entry.data.title,
+      description,
+      url,
+      mainEntityOfPage: url,
+      image: new URL(entry.data.image.src, Astro.site).href,
+      datePublished: published,
+      inLanguage: "id-ID",
+      author: {
+        "@type": entry.data.author === "Tim Megalogic" ? "Organization" : "Person",
+        name: entry.data.author,
+      },
+      publisher: { "@id": `${home}#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Beranda", item: home },
+        { "@type": "ListItem", position: 2, name: "Blog", item: blog },
+        { "@type": "ListItem", position: 3, name: entry.data.title, item: url },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
@@ -33,6 +60,7 @@ const description =
   image={entry.data.image.src}
   type="article"
   lang="id">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
   <Container>
     <div class="mx-auto max-w-[735px] mt-14">
       <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
