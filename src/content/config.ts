@@ -17,21 +17,42 @@ const solutions = defineCollection({
   }),
 });
 
-// 2. Define your collection(s)
+const post = z.object({
+  draft: z.boolean(),
+  title: z.string(),
+  author: z.string().default('Astroship'),
+  category: z.string(),
+  tags: z.array(z.string()),
+  solution: z.string().optional(),
+  keyword: z.string().optional(),
+});
+
+const localPost = post.extend({
+  snippet: z.string(),
+  image: z.object({ src: z.string(), alt: z.string() }),
+  publishDate: z.string().transform(str => new Date(str)),
+}).transform(data => ({ ...data, credit: null }));
+
+const photoPost = post.extend({
+  description: z.string().max(155),
+  date: z.coerce.date(),
+  keyword: z.string(),
+  cover_query: z.string(),
+  cover: z.string().url(),
+  cover_alt: z.string(),
+  cover_author: z.string(),
+  cover_author_url: z.string().url(),
+  cover_source_url: z.string().url(),
+}).transform(data => ({
+  ...data,
+  snippet: data.description,
+  publishDate: data.date,
+  image: { src: data.cover + "&w=1200&q=75&auto=format&fit=crop&ar=16:9", alt: data.cover_alt },
+  credit: { name: data.cover_author, author: data.cover_author_url, source: data.cover_source_url },
+}));
+
 const blogCollection = defineCollection({
-  schema: z.object({
-    draft: z.boolean(),
-    title: z.string(),
-    snippet: z.string(),
-    image: z.object({
-      src: z.string(),
-      alt: z.string(),
-    }),
-    publishDate: z.string().transform(str => new Date(str)),
-    author: z.string().default('Astroship'),
-    category: z.string(),
-    tags: z.array(z.string()),
-  }),
+  schema: z.union([localPost, photoPost]),
 });
 
 const teamCollection = defineCollection({

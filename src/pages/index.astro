@@ -2,7 +2,7 @@
 import Container from "@components/container.astro";
 import Cta from "@components/cta.astro";
 import Features from "@components/features.astro";
-import { getCollection } from "astro:content";
+import { getPublishedPosts } from "@utils/posts";
 import Hero from "@components/hero.astro";
 import Logos from "@components/logos.astro";
 import Layout from "@layouts/Layout.astro";
@@ -10,9 +10,7 @@ import Portfolio from "@components/portfolio.astro";
 import { getSolutions } from "@utils/solutions";
 
 const solutions = await getSolutions();
-const posts = (await getCollection("blog", ({ data }) =>
-  !data.draft && data.publishDate.getTime() < Date.now()
-)).sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+const posts = await getPublishedPosts();
 ---
 
 <Layout title="Software House Jakarta untuk Web dan Mobile" lang="id">
@@ -39,8 +37,8 @@ const posts = (await getCollection("blog", ({ data }) =>
     <Portfolio />
     <Logos />
     <Cta />
-    <nav aria-label="Latest blog posts" class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
-      {posts.slice(0, 5).map((post) => (
+    <nav aria-label="Artikel terbaru" class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
+      {posts.slice(0, 8).map((post) => (
         <a class="text-slate-700 underline underline-offset-4 hover:text-black" href={`/blog/${post.slug}`}>
           {post.data.title}
         </a>
