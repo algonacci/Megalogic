@@ -16,7 +16,7 @@ const lastModified = {
   "/blog/tahapan-pembuatan-aplikasi-mobile": "2026-12-15",
   "/blog/website-untuk-umkm-atau-marketplace": "2026-12-15",
   "/contact": "2026-12-15",
-  "/pricing": "2026-12-09",
+  "/pricing": "2026-12-15",
 };
 
 export default defineConfig({
