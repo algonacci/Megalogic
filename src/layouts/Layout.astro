@@ -88,13 +88,21 @@ const organization = {
   </head>
   <body>
     <Navbar />
-    <slot />
+    <main><slot /></main>
     <Footer />
     <style is:global>
       /* Improve Page speed */
       /* https://css-tricks.com/almanac/properties/c/content-visibility/ */
       img {
         content-visibility: auto;
+      }
+      :is(a, button, summary):focus-visible {
+        outline: 3px solid #1d4ed8;
+        outline-offset: 4px;
+      }
+      h1, h2 {
+        text-wrap: balance;
+        overflow-wrap: anywhere;
       }
     </style>
   </body>

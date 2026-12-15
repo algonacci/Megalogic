@@ -65,7 +65,7 @@ const schema = {
 <Layout title={title} description={description} image={example.image} lang="id">
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
   <Container>
-    <main class="mx-auto max-w-6xl">
+    <div class="mx-auto max-w-6xl">
       <nav aria-label="Jejak halaman" class="my-8 flex flex-wrap items-center gap-x-3 text-sm text-slate-700">
         <a href="/" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-black">Beranda</a>
         <span aria-hidden="true">/</span>
@@ -102,7 +102,7 @@ const schema = {
       <div class="mt-14 border-t border-slate-200 pt-10">
         <article class="mx-auto max-w-3xl prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 hover:prose-a:text-black">
           <Content />
-          {guide && <p>Panduan terkait <a href={`/blog/${guide.slug}`}>{guide.data.title}</a></p>}
+          {guide && <p>Baca juga <a href={`/blog/${guide.slug}`}>{guide.data.title}</a>.</p>}
           <h2>Persiapan dan konsultasi proyek</h2>
           <p>{preparation}</p>
           <p>
@@ -129,6 +129,6 @@ const schema = {
           </a>
         </section>
       </div>
-    </main>
+    </div>
   </Container>
 </Layout>

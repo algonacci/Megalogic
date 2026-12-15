@@ -13,7 +13,7 @@ const posts = await getPublishedPosts();
   description="Panduan menyusun kebutuhan website dan aplikasi, menilai biaya, serta menguji desain bersama pengguna. Baca contoh untuk bisnis dan UMKM."
   lang="id">
   <Container>
-    <main>
+    <section aria-label="Daftar artikel">
       <Sectionhead>
         <Fragment slot="title">Blog Megalogic</Fragment>
         <Fragment slot="desc">Panduan merencanakan website dan aplikasi untuk bisnis Anda.</Fragment>
@@ -55,6 +55,6 @@ const posts = await getPublishedPosts();
           </li>
         ))}
       </ul>
-    </main>
+    </section>
   </Container>
 </Layout>
