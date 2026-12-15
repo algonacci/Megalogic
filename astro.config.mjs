@@ -7,7 +7,7 @@ import sitemap from "@astrojs/sitemap";
 // Page or structured data changes, independent of the build date.
 const lastModified = {
   "/": "2026-12-15",
-  "/about": "2026-12-09",
+  "/about": "2026-12-15",
   "/blog": "2026-12-15",
   "/blog/keuntungan-punya-website-bagi-umkm": "2026-12-15",
   "/blog/ui-ux-design-kunci-sukses-aplikasi-mobile": "2026-12-15",
