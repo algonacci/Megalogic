@@ -16,15 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 
-// First paragraph of the post body as meta description.
-const description =
-  entry.body
-    .replace(/^import .*$/gm, "")
-    .replace(/<[^>]+>|[#*_>`\[\]]|\(https?:[^)]*\)/g, "")
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s+/g, " ").trim())
-    .find((p) => p.length > 60)
-    ?.slice(0, 160) ?? undefined;
+const description = entry.data.snippet;
 
 const home = new URL("/", Astro.site).href;
 const blog = new URL("/blog", Astro.site).href;

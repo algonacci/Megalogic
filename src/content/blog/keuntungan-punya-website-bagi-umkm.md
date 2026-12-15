@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Keuntungan Punya Website Bagi UMKM"
-snippet: "test"
+snippet: "Website membantu UMKM menjangkau pelanggan baru, membangun kepercayaan, dan memantau bagaimana orang menemukan produk mereka."
 image:
   {
     src: "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?&fit=crop&w=430&h=240",
