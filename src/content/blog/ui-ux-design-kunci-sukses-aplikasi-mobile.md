@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "UI/UX Design: Kunci Sukses Aplikasi Mobile"
-snippet: "-"
+snippet: "Pelajari cara merancang aplikasi mobile yang mudah digunakan dengan memahami pengguna, menyusun navigasi, dan memilih warna yang nyaman."
 image: { src: "/blog/UI UX Design.png", alt: "Website" }
 publishDate: "2023-10-14 13:35"
 category: "UI UX"
