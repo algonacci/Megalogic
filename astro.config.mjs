@@ -8,9 +8,13 @@ import sitemap from "@astrojs/sitemap";
 const lastModified = {
   "/": "2026-12-15",
   "/about": "2026-12-09",
-  "/blog": "2026-12-09",
+  "/blog": "2026-12-15",
   "/blog/keuntungan-punya-website-bagi-umkm": "2026-12-15",
   "/blog/ui-ux-design-kunci-sukses-aplikasi-mobile": "2026-12-15",
+  // serialize() only adds dates to routes that exist in this build.
+  "/blog/biaya-pembuatan-website-company-profile": "2026-12-15",
+  "/blog/tahapan-pembuatan-aplikasi-mobile": "2026-12-15",
+  "/blog/website-untuk-umkm-atau-marketplace": "2026-12-15",
   "/contact": "2026-12-09",
   "/pricing": "2026-12-09",
 };

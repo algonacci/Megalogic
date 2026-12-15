@@ -35,7 +35,10 @@ const schema = {
       image: new URL(entry.data.image.src, Astro.site).href,
       datePublished: published,
       inLanguage: "id-ID",
-      author: { "@type": "Person", name: entry.data.author },
+      author: {
+        "@type": entry.data.author === "Tim Megalogic" ? "Organization" : "Person",
+        name: entry.data.author,
+      },
       publisher: { "@id": `${home}#organization` },
     },
     {
