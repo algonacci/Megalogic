@@ -7,7 +7,7 @@ intro: Megalogic bisa membantu tim penjualan dan pengelola konten mengintegrasik
 project: travensMobile
 evidence: Dalam proyek Travens Mobile di portofolio Megalogic, layar masuk menampilkan pilihan akun Google dan Facebook. Gambar ini memberi contoh titik pertemuan dua layanan di sisi pengguna. Untuk kebutuhan CRM dan CMS, lihat cakupan integrasi Megalogic.
 source:
-  label: Lihat Broad Integration pada daftar layanan
+  label: Lihat cakupan integrasi di beranda Megalogic
   url: https://megalogic.id/#features
 preparation: Siapkan nama dan versi sistem, dokumentasi antarmuka yang tersedia, serta contoh data rekaan sebelum dan sesudah dipindahkan. Hilangkan kredensial dan data pelanggan dari materi konsultasi.
 faq:

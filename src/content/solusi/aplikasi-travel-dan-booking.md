@@ -7,7 +7,7 @@ intro: Megalogic bisa membuat aplikasi travel untuk agen wisata dan pengelola tu
 project: travensMobile
 evidence: Travens web dan Travens Mobile merupakan proyek di portofolio Megalogic. Desain aplikasi mobile memperlihatkan rekomendasi tujuan, rencana perjalanan, serta layar pembayaran. Alur pemesanan di bawah ini adalah contoh untuk dibahas dengan pengelola tur.
 source:
-  label: Lihat juga tampilan web Travens
+  label: Lihat ilustrasi Travens di portofolio web
   url: https://megalogic.id/portfolio/travens-web.png
 preparation: Pilih satu paket wisata yang sering berubah jadwal. Siapkan contoh rencana perjalanan, syarat keberangkatan, serta pesan yang biasa dikirim agen ketika peserta mengubah tanggal.
 faq:

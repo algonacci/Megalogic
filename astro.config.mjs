@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 
 // Page or structured data changes, independent of the build date.
 const lastModified = {
-  "/": "2026-12-15",
+  "/": "2026-12-16T00:00:00+07:00",
   "/about": "2026-12-15",
   "/blog": "2026-12-15",
   "/blog/keuntungan-punya-website-bagi-umkm": "2026-12-15",
@@ -19,9 +19,9 @@ const lastModified = {
   "/solusi/aplikasi-agritech": "2026-12-15",
   "/solusi/aplikasi-sertifikasi-dan-layanan-publik": "2026-12-15",
   "/solusi/website-properti": "2026-12-15",
-  "/solusi/aplikasi-travel-dan-booking": "2026-12-15",
+  "/solusi/aplikasi-travel-dan-booking": "2026-12-16T00:00:00+07:00",
   "/solusi/landing-page": "2026-12-15",
-  "/solusi/integrasi-api-dan-sistem": "2026-12-15",
+  "/solusi/integrasi-api-dan-sistem": "2026-12-16T00:00:00+07:00",
   "/blog/menyiapkan-aplikasi-usulan-warga": "2026-12-15",
   "/blog/fitur-aplikasi-pertanian-untuk-kebun": "2026-12-15",
   "/blog/merancang-pencarian-aplikasi-lembaga": "2026-12-15",
