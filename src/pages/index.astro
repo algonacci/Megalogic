@@ -21,7 +21,7 @@ const posts = (await getCollection("blog", ({ data }) =>
     <Logos />
     <Cta />
     <nav aria-label="Latest blog posts" class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
-      {posts.slice(0, 2).map((post) => (
+      {posts.slice(0, 5).map((post) => (
         <a class="text-slate-700 underline underline-offset-4 hover:text-black" href={`/blog/${post.slug}`}>
           {post.data.title}
         </a>
