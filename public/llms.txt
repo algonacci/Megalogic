@@ -29,6 +29,7 @@
 - [Website untuk UMKM atau Marketplace?](https://megalogic.id/blog/website-untuk-umkm-atau-marketplace)
 - [Menyiapkan Aplikasi Usulan Warga untuk Pemda](https://megalogic.id/blog/menyiapkan-aplikasi-usulan-warga)
 - [Fitur Aplikasi Pertanian untuk Catatan Kebun](https://megalogic.id/blog/fitur-aplikasi-pertanian-untuk-kebun)
+- [Merancang Fitur Pencarian di Aplikasi Lembaga](https://megalogic.id/blog/merancang-pencarian-aplikasi-lembaga)
 
 ## Profil resmi
 
