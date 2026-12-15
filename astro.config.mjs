@@ -16,6 +16,7 @@ const lastModified = {
   "/blog/tahapan-pembuatan-aplikasi-mobile": "2026-12-15",
   "/blog/website-untuk-umkm-atau-marketplace": "2026-12-15",
   "/solusi/aplikasi-pemerintah-daerah": "2026-12-15",
+  "/solusi/aplikasi-agritech": "2026-12-15",
   "/contact": "2026-12-15",
   "/pricing": "2026-12-15",
 };
