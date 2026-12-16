@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -34,6 +33,8 @@ export default defineConfig({
   // Live URLs have no trailing slash; keep sitemap entries consistent with them.
   trailingSlash: "never",
   compressHTML: false,
+  // Keep min-width media queries for Safari versions before 16.4.
+  vite: { build: { cssTarget: ["chrome87", "edge88", "firefox78", "safari14"] } },
   image: {
     remotePatterns: [
       { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/algonacci/Free-CDN/main/**" },
@@ -41,7 +42,6 @@ export default defineConfig({
     ],
   },
   integrations: [
-    tailwind(),
     icon({ svgoOptions: { plugins: [] } }),
     mdx(),
     sitemap({
