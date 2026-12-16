@@ -8,9 +8,9 @@ const solutions = await getSolutions();
     <nav lang="id" aria-label="Solusi Megalogic" class="max-w-5xl mx-auto mb-6 border-y border-slate-200 py-5">
       <h2 class="text-center font-semibold">Solusi Megalogic</h2>
       <ul class="mt-2 flex flex-wrap justify-center gap-x-6">
-        {solutions.map(({ slug, data }) => (
+        {solutions.map(({ id, data }) => (
           <li>
-            <a href={`/solusi/${slug}`} class="inline-flex min-h-[44px] items-center text-sm text-slate-700 underline underline-offset-4 hover:text-black">
+            <a href={`/solusi/${id}`} class="inline-flex min-h-[44px] items-center text-sm text-slate-700 underline underline-offset-4 hover:text-black">
               {data.label}
             </a>
           </li>

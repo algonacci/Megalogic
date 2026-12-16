@@ -1,6 +1,6 @@
 ---
-import { Picture } from "@astrojs/image/components";
-import heroImage from "assets/working-in-office.png";
+import { Picture } from "astro:assets";
+import heroImage from "@assets/working-in-office.png";
 import Link from "@components/ui/link.astro";
 const { hasSolutions } = Astro.props;
 ---
@@ -12,11 +12,13 @@ const { hasSolutions } = Astro.props;
       src={heroImage}
       alt=""
       widths={[200, 400, 600]}
-      aspectRatio="4:3"
+      width={600}
+      height={450}
+      formats={["avif", "webp"]}
       sizes="(max-width: 800px) 100vw, 620px"
       loading="eager"
       fetchpriority="high"
-      format="avif"
+      fit="cover"
     />
   </div>
   <div>

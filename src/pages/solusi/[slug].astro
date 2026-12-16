@@ -1,5 +1,5 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 import Container from "@components/container.astro";
 import Link from "@components/ui/link.astro";
 import Layout from "@layouts/Layout.astro";
@@ -9,7 +9,7 @@ import { portfolio } from "../../data/portfolio";
 
 export async function getStaticPaths() {
   return (await getSolutions()).map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
@@ -19,12 +19,12 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 const { title, description, intro, label, project, evidence, source, preparation, faq } = entry.data;
 const example = portfolio[project];
-const guide = (await getPublishedPosts()).find((post) => post.data.solution === entry.slug);
+const guide = (await getPublishedPosts()).find((post) => post.data.solution === entry.id);
 const home = new URL("/", Astro.site).href;
-const url = new URL(`/solusi/${entry.slug}`, home).href;
+const url = new URL(`/solusi/${entry.id}`, home).href;
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -98,7 +98,7 @@ const schema = {
       <div class="mt-14 border-t border-slate-200 pt-10">
         <article class="mx-auto max-w-3xl prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 hover:prose-a:text-black">
           <Content />
-          {guide && <p>Baca juga <a href={`/blog/${guide.slug}`}>{guide.data.title}</a>.</p>}
+          {guide && <p>Baca juga <a href={`/blog/${guide.id}`}>{guide.data.title}</a>.</p>}
           <h2>Persiapan dan konsultasi proyek</h2>
           <p>{preparation}</p>
           <p>

@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-icon";
+import { Icon } from "astro-icon/components";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
@@ -25,17 +25,17 @@ import Contactform from "@components/contactform.astro";
         </p>
         <div class="mt-5">
           <div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-7 h-7" name="uil:map-marker" />
+            <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/map-marker" />
             <span
               >Jl. Letjen S. Parman No.28 <br /> Grogol Petamburan Kota Jakarta Barat
               <br /> Daerah Khusus Ibukota Jakarta 11470</span
             >
           </div><div class="flex items-center mt-2 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-7 h-7" name="uil:envelope" /><a
+            <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/envelope" /><a
               href="mailto:megalogic.id@gmail.com">megalogic.id@gmail.com</a
             >
           </div><div class="flex items-center mt-4 space-x-2 text-gray-600">
-            <Icon class="text-gray-400 w-7 h-7" name="uil:phone" /><a
+            <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/phone" /><a
               href="https://wa.me/6282125609413">+62 821-2560-9413 (WhatsApp)</a
             >
           </div>

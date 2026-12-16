@@ -1,8 +1,10 @@
-// 1. Import utilities from `astro:content`
-import { z, defineCollection } from 'astro:content';
-import { portfolio } from '../data/portfolio';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+import { portfolio } from './data/portfolio';
 
 const solutions = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/solusi' }),
   schema: z.object({
     order: z.number().int().positive(),
     title: z.string().max(48),
@@ -11,7 +13,7 @@ const solutions = defineCollection({
     intro: z.string(),
     project: z.enum(Object.keys(portfolio) as [keyof typeof portfolio, ...(keyof typeof portfolio)[]]),
     evidence: z.string(),
-    source: z.object({ label: z.string(), url: z.string().url() }).optional(),
+    source: z.object({ label: z.string(), url: z.url() }).optional(),
     preparation: z.string(),
     faq: z.array(z.object({ question: z.string(), answer: z.string() })).min(3).max(5),
   }),
@@ -38,11 +40,11 @@ const photoPost = post.extend({
   date: z.coerce.date(),
   keyword: z.string(),
   cover_query: z.string(),
-  cover: z.string().url(),
+  cover: z.url(),
   cover_alt: z.string(),
   cover_author: z.string(),
-  cover_author_url: z.string().url(),
-  cover_source_url: z.string().url(),
+  cover_author_url: z.url(),
+  cover_source_url: z.url(),
 }).transform(data => ({
   ...data,
   snippet: data.description,
@@ -52,10 +54,12 @@ const photoPost = post.extend({
 }));
 
 const blogCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.union([localPost, photoPost]),
 });
 
 const teamCollection = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
   schema: z.object({
     draft: z.boolean(),
     name: z.string(),
@@ -68,8 +72,6 @@ const teamCollection = defineCollection({
   }),
 });
 
-// 3. Export a single `collections` object to register your collection(s)
-//    This key should match your collection directory name in "src/content"
 export const collections = {
   'solusi': solutions,
   'blog': blogCollection,

@@ -1,6 +1,6 @@
+import { readFile, writeFile } from "node:fs/promises";
 import { defineConfig } from "astro/config";
-import tailwind from "@astrojs/tailwind";
-import image from "@astrojs/image";
+import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
@@ -33,16 +33,33 @@ export default defineConfig({
   site: "https://megalogic.id",
   // Live URLs have no trailing slash; keep sitemap entries consistent with them.
   trailingSlash: "never",
+  compressHTML: false,
+  build: { inlineStylesheets: "never" },
+  // Lightning CSS rounds prose margins, shifting lines on long articles.
+  vite: { build: { cssMinify: false } },
+  image: {
+    remotePatterns: [
+      { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/algonacci/Free-CDN/main/**" },
+    ],
+  },
   integrations: [
-    tailwind(),
-    image({
-      serviceEntryPoint: "@astrojs/image/sharp",
-    }),
+    icon({ svgoOptions: { plugins: [] } }),
     mdx(),
     sitemap({
       serialize(item) {
         return { ...item, lastmod: lastModified[new URL(item.url).pathname] };
       },
     }),
+    {
+      name: "megalogic-sitemap-index",
+      hooks: {
+        // Sitemap 3.7.3+ adds a date to the index. Keep dates on page entries only.
+        async "astro:build:done"({ dir }) {
+          const index = new URL("sitemap-index.xml", dir);
+          const xml = await readFile(index, "utf8");
+          await writeFile(index, xml.replace(/<lastmod>[^<]*<\/lastmod>/g, ""));
+        },
+      },
+    },
   ],
 });
