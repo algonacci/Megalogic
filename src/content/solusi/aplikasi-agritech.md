@@ -6,9 +6,6 @@ description: Bahas aplikasi untuk mencatat kondisi lahan dan riwayat pengamatan 
 intro: Megalogic bisa membuat aplikasi pertanian untuk membantu pengelola kebun dan petugas lapangan mencatat kondisi tiap petak serta meninjau kembali hasil pengamatan.
 project: terrafarms
 evidence: Terrafarms adalah proyek di portofolio Megalogic. Deskripsi aplikasi Android Terrafarms mencantumkan analisis tanah, rekomendasi tanaman, dan pemantauan pertumbuhan.
-source:
-  label: Lihat keterangan Terrafarms di Google Play
-  url: https://play.google.com/store/apps/details?id=com.terrafarms.terrafarms
 preparation: Siapkan contoh lembar pengamatan, nama petak yang dipakai petugas, dan rekap yang dibaca pengelola. Tandai bagian yang masih harus diketik ulang saat menyusun laporan.
 faq:
   - question: Apakah aplikasi pertanian harus memakai sensor?

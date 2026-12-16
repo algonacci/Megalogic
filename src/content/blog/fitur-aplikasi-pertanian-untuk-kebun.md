@@ -18,7 +18,7 @@ cover_source_url: https://unsplash.com?utm_source=omniflow_content_hub&utm_mediu
 
 Fitur aplikasi pertanian yang perlu disiapkan untuk pencatatan kebun ialah identitas petak, riwayat pengamatan per musim, lampiran foto, dan penanda apakah laporan sudah sampai ke kantor. Mulailah dengan meminta petugas pengganti menemukan tanaman yang perlu diperiksa ulang berdasarkan catatan rekannya. Bagian yang sulit ia telusuri akan menunjukkan apa yang masih kurang dalam rancangan Anda.
 
-Terrafarms adalah salah satu proyek di [portofolio Megalogic](/#portfolio). Deskripsi [Terrafarms di Google Play](https://play.google.com/store/apps/details?id=com.terrafarms.terrafarms) menyebut analisis tanah, rekomendasi tanaman, dan pemantauan pertumbuhan. Kebutuhan tiap kebun bisa berbeda. Contoh di bawah membahas cara menyusun buku pengamatan digital untuk tim yang bergantian mengunjungi lahan.
+Terrafarms adalah salah satu proyek di [portofolio Megalogic](/#portfolio). Deskripsi Terrafarms di Google Play menyebut analisis tanah, rekomendasi tanaman, dan pemantauan pertumbuhan. Kebutuhan tiap kebun bisa berbeda. Contoh di bawah membahas cara menyusun buku pengamatan digital untuk tim yang bergantian mengunjungi lahan.
 
 ## Buka catatan pada hari petugas berganti
 
