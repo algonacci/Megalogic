@@ -1,11 +1,12 @@
 ---
-import { Picture } from "@astrojs/image/components";
+import { Picture } from "astro:assets";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
 import { formatDate, getPublishedPosts } from "@utils/posts";
 
 const posts = await getPublishedPosts();
+const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eager: true, import: "default" });
 ---
 
 <Layout
@@ -27,12 +28,13 @@ const posts = await getPublishedPosts();
                   loading={index < 2 ? "eager" : "lazy"} class="w-full h-auto rounded-md" />
               ) : (
                 <Picture
-                  src={data.image.src}
+                  src={covers[`../../public${data.image.src}`] ?? data.image.src}
                   alt={data.image.alt}
                   sizes="(max-width: 800px) 100vw, 800px"
                   widths={[200, 400, 800]}
-                  aspectRatio="16:9"
-                  background="#ffffff"
+                  width={800}
+                  height={450}
+                  formats={["avif", "webp"]}
                   fit="cover"
                   position="center"
                   loading={index <= 2 ? "eager" : "lazy"}

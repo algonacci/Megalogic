@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { Picture } from "@astrojs/image/components";
+import { Picture } from "astro:assets";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
@@ -40,8 +40,9 @@ const publishedTeamMembers = await getCollection("team", ({ data }) => {
                 alt={teamMemberEntry.data.avatar.alt}
                 sizes="(max-width: 800px) 100vw, 400px"
                 widths={[200, 400]}
-                aspectRatio="1:1"
-                background="#ffffff"
+                width={400}
+                height={400}
+                formats={["avif", "webp"]}
                 fit="cover"
                 position="center"
                 class="w-full rounded transition group-hover:-translate-y-1 group-hover:shadow-xl"
