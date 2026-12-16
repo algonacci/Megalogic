@@ -1,4 +1,5 @@
 ---
+import { render } from "astro:content";
 import { formatDate, getPublishedPosts } from "@utils/posts";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
@@ -7,21 +8,21 @@ import Container from "@components/container.astro";
 export async function getStaticPaths() {
   const blogEntries = await getPublishedPosts();
   return blogEntries.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
 
 // Get the entry directly from the prop on render
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const description = entry.data.snippet;
 const { image, credit } = entry.data;
 
 const home = new URL("/", Astro.site).href;
 const blog = new URL("/blog", Astro.site).href;
-const url = `${blog}/${entry.slug}`;
+const url = `${blog}/${entry.id}`;
 const published = entry.data.publishDate.toISOString().slice(0, 10);
 const schema = {
   "@context": "https://schema.org",

@@ -5,7 +5,7 @@ export async function getPublishedPosts() {
     !data.draft && data.publishDate.getTime() <= Date.now()
   );
   return posts.sort((a, b) =>
-    b.data.publishDate.getTime() - a.data.publishDate.getTime() || a.slug.localeCompare(b.slug)
+    b.data.publishDate.getTime() - a.data.publishDate.getTime() || a.id.localeCompare(b.id)
   );
 }
 

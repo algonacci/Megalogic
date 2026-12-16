@@ -46,8 +46,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       serialize(item) {
-        const url = new URL(item.url);
-        return { ...item, url: url.href, lastmod: lastModified[url.pathname] };
+        return { ...item, lastmod: lastModified[new URL(item.url).pathname] };
       },
     }),
   ],

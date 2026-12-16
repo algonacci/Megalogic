@@ -1,8 +1,9 @@
-// 1. Import utilities from `astro:content`
 import { z, defineCollection } from 'astro:content';
-import { portfolio } from '../data/portfolio';
+import { glob } from 'astro/loaders';
+import { portfolio } from './data/portfolio';
 
 const solutions = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/solusi' }),
   schema: z.object({
     order: z.number().int().positive(),
     title: z.string().max(48),
@@ -52,10 +53,12 @@ const photoPost = post.extend({
 }));
 
 const blogCollection = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
   schema: z.union([localPost, photoPost]),
 });
 
 const teamCollection = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
   schema: z.object({
     draft: z.boolean(),
     name: z.string(),
@@ -68,8 +71,6 @@ const teamCollection = defineCollection({
   }),
 });
 
-// 3. Export a single `collections` object to register your collection(s)
-//    This key should match your collection directory name in "src/content"
 export const collections = {
   'solusi': solutions,
   'blog': blogCollection,

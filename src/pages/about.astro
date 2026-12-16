@@ -9,6 +9,8 @@ import Sectionhead from "@components/sectionhead.astro";
 const publishedTeamMembers = await getCollection("team", ({ data }) => {
   return !data.draft && data.publishDate < new Date();
 });
+// Preserve the filename order used by the original collection.
+publishedTeamMembers.sort((a, b) => a.filePath!.localeCompare(b.filePath!));
 ---
 
 <Layout

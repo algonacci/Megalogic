@@ -20,9 +20,9 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
         <Fragment slot="desc">Panduan merencanakan website dan aplikasi untuk bisnis Anda.</Fragment>
       </Sectionhead>
       <ul class="mt-16 grid gap-16 max-w-4xl mx-auto">
-        {posts.map(({ slug, data }, index) => (
+        {posts.map(({ id, data }, index) => (
           <li>
-            <a href={`/blog/${slug}`} class="group grid md:grid-cols-2 gap-5 md:gap-10 items-center focus-visible:outline-offset-4">
+            <a href={`/blog/${id}`} class="group grid md:grid-cols-2 gap-5 md:gap-10 items-center focus-visible:outline-offset-4">
               {data.credit ? (
                 <img src={data.image.src} alt={data.image.alt} width="800" height="450"
                   loading={index < 2 ? "eager" : "lazy"} class="w-full h-auto rounded-md" />
