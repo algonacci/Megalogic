@@ -6,6 +6,7 @@ import Sectionhead from "@components/sectionhead.astro";
 import { formatDate, getPublishedPosts } from "@utils/posts";
 
 const posts = await getPublishedPosts();
+// Import the covers for optimization while keeping the originals at their public URLs.
 const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eager: true, import: "default" });
 ---
 
@@ -23,9 +24,9 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
         {posts.map(({ id, data }, index) => (
           <li>
             <a href={`/blog/${id}`} class="group grid md:grid-cols-2 gap-5 md:gap-10 items-center focus-visible:outline-offset-4">
-              {data.credit ? (
+              {data.image.src.startsWith("https://") ? (
                 <img src={data.image.src} alt={data.image.alt} width="800" height="450"
-                  loading={index < 2 ? "eager" : "lazy"} class="w-full h-auto rounded-md" />
+                  loading={index < 2 ? "eager" : "lazy"} class="w-full aspect-video object-cover rounded-md" />
               ) : (
                 <Picture
                   src={covers[`../../public${data.image.src}`] ?? data.image.src}
