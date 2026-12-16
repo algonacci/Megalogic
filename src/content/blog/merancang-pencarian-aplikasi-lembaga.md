@@ -18,7 +18,7 @@ cover_source_url: https://unsplash.com?utm_source=omniflow_content_hub&utm_mediu
 
 Untuk merancang fitur pencarian aplikasi lembaga, siapkan contoh kata yang diketik masyarakat, catatan resmi yang seharusnya ditemukan, dan penjelasan yang perlu muncul ketika pencarian belum berhasil. Pasangkan setiap contoh dengan jawaban petugas layanan. Anda bisa memakai pasangan itu untuk menilai rancangan sejak masih berupa sketsa hingga aplikasi bisa dicoba di ponsel.
 
-Salah satu rujukannya adalah [tampilan aplikasi LPPOM MUI di portofolio Megalogic](/portfolio/lppom-mui.png). Pada layar pencarian produk halal, pengguna bisa memakai nama produk, nama produsen, atau nomor sertifikat. LPPOM juga pernah menjelaskan penggunaan aplikasi Android untuk mencari informasi produk dalam [artikel untuk konsumen](https://halalmui.org/cek-titik-kritis-halal-camilan-lebaran-2/).
+Salah satu rujukannya adalah [tampilan aplikasi LPPOM MUI di portofolio Megalogic](/#portfolio). Pada layar pencarian produk halal, pengguna bisa memakai nama produk, nama produsen, atau nomor sertifikat. LPPOM juga pernah menjelaskan penggunaan aplikasi Android untuk mencari informasi produk dalam [artikel untuk konsumen](https://halalmui.org/cek-titik-kritis-halal-camilan-lebaran-2/).
 
 Bagaimana jika orang hanya ingat sebagian nama? Untuk menyiapkan kebutuhan direktori Anda sendiri, gunakan latihan berikut dengan data rekaan. Seluruh pilihan perilaku pencarian dalam latihan ini perlu diuji bersama petugas yang mengelola informasi.
 

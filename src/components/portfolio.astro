@@ -7,12 +7,12 @@ import { portfolio } from "../data/portfolio";
     Portofolio Megalogic
   </h2>
   <p class="text-lg mt-4 text-slate-600">
-    Pilih proyek untuk melihat tampilan web atau aplikasi dalam ukuran penuh.
+    Contoh tampilan web dan aplikasi dari portofolio Megalogic.
   </p>
   <ul class="grid sm:grid-cols-2 md:grid-cols-3 mt-10 gap-x-8 gap-y-10">
     {Object.values(portfolio).map(({ image, name, alt }) => (
       <li>
-        <a class="group block rounded-lg focus-visible:outline-offset-4" href={image}>
+        <figure>
           <img
             src={image}
             alt={alt}
@@ -22,10 +22,10 @@ import { portfolio } from "../data/portfolio";
             decoding="async"
             class="w-full aspect-video object-contain rounded-lg border border-slate-200"
           />
-          <span class="inline-flex min-h-[44px] items-center font-semibold text-lg text-slate-800 underline underline-offset-4 group-hover:text-blue-800">
+          <figcaption class="inline-flex min-h-[44px] items-center font-semibold text-lg text-slate-800">
             {name}
-          </span>
-        </a>
+          </figcaption>
+        </figure>
       </li>
     ))}
   </ul>

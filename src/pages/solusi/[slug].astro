@@ -81,14 +81,10 @@ const schema = {
           </div>
         </div>
         <figure>
-          <a href={example.image} class="group block text-blue-800 hover:text-black">
-            <img src={example.image} alt={example.alt} width={project === "terrafarms" ? 1200 : 1920}
+          <img src={example.image} alt={example.alt} width={project === "terrafarms" ? 1200 : 1920}
               height={project === "terrafarms" ? 628 : 1080} fetchpriority="high"
               class="w-full h-auto rounded-lg border border-slate-200" />
-            <span class="mt-1 inline-flex items-center min-h-[44px] font-semibold underline underline-offset-4">
-              Lihat tampilan {example.name}
-            </span>
-          </a>
+          <p class="mt-1 inline-flex items-center min-h-[44px] font-semibold text-slate-800">{example.name}</p>
           <figcaption class="text-sm leading-relaxed text-slate-700">
             {evidence}
             {source && (
