@@ -20,39 +20,48 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
         <Fragment slot="title">Blog Megalogic</Fragment>
         <Fragment slot="desc">Panduan merencanakan website dan aplikasi untuk bisnis Anda.</Fragment>
       </Sectionhead>
-      <ul class="mt-16 grid gap-16 max-w-4xl mx-auto">
+      <ul class="mt-9 grid gap-y-6 divide-y divide-slate-200 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:divide-y-0 lg:grid-cols-3 lg:gap-x-8">
         {posts.map(({ id, data }, index) => (
-          <li>
-            <a href={`/blog/${id}`} class="group grid md:grid-cols-2 gap-5 md:gap-10 items-center focus-visible:outline-offset-4">
-              {data.image.src.startsWith("https://") ? (
-                <img src={data.image.src} alt={data.image.alt} width="800" height="450"
-                  loading={index < 2 ? "eager" : "lazy"} class="w-full aspect-video object-cover rounded-md" />
-              ) : (
-                <Picture
-                  src={covers[`../../public${data.image.src}`] ?? data.image.src}
-                  alt={data.image.alt}
-                  sizes="(max-width: 800px) 100vw, 800px"
-                  widths={[200, 400, 800]}
-                  width={800}
-                  height={450}
-                  formats={["avif", "webp"]}
-                  fit="cover"
-                  position="center"
-                  loading={index <= 2 ? "eager" : "lazy"}
-                  decoding={index <= 2 ? "sync" : "async"}
-                  class="w-full rounded-md"
-                />
-              )}
-              <div>
-                <span class="text-blue-800 text-sm font-medium">{data.category}</span>
-                <h2 class="text-3xl font-semibold leading-snug tracking-tight mt-1 group-hover:underline">
-                  {data.title}
-                </h2>
-                <div class="flex flex-wrap gap-2 mt-3 text-gray-700">
-                  <span>{data.author}</span>
-                  <span aria-hidden="true">•</span>
-                  <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
-                </div>
+          <li class="min-w-0 pt-6 first:pt-0 sm:pt-0">
+            <a
+              href={`/blog/${id}`}
+              aria-labelledby={`title-${id}`}
+              class="group block h-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-800 sm:flex sm:flex-col">
+              <div class="flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
+                <span class="font-semibold text-blue-800">{data.category}</span>
+                <span aria-hidden="true">·</span>
+                <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
+              </div>
+              <div class="float-right ml-3 mt-3 w-1/3 max-w-36 sm:order-first sm:mb-5 sm:ml-0 sm:mt-0 sm:w-full sm:max-w-none">
+                {data.image.src.startsWith("https://") ? (
+                  <img src={data.image.src} alt={data.image.alt} width="800" height="450"
+                    loading={index < 3 ? "eager" : "lazy"} class="aspect-video w-full rounded-lg object-cover" />
+                ) : (
+                  <Picture
+                    src={covers[`../../public${data.image.src}`] ?? data.image.src}
+                    alt={data.image.alt}
+                    sizes="(min-width: 1280px) 392px, (min-width: 1024px) calc((100vw - 104px) / 3), (min-width: 640px) calc(50vw - 32px), 33vw"
+                    widths={[200, 400, 800]}
+                    width={800}
+                    height={450}
+                    formats={["avif", "webp"]}
+                    fit="cover"
+                    position="center"
+                    loading={index < 3 ? "eager" : "lazy"}
+                    decoding={index < 3 ? "sync" : "async"}
+                    class="aspect-video w-full rounded-lg object-cover"
+                  />
+                )}
+              </div>
+              <h2 id={`title-${id}`} class="mt-2 text-balance text-lg font-bold leading-snug tracking-tight group-hover:text-blue-800 group-focus-visible:text-blue-800 sm:text-xl xl:text-2xl">
+                {data.title}
+              </h2>
+              <p class="clear-both pt-2 text-pretty text-[0.9375rem] leading-6 text-slate-600">{data.snippet}</p>
+              <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-sm">
+                <span class="text-slate-600">{data.author}</span>
+                <span class="font-semibold text-blue-800 underline-offset-4 group-hover:underline">
+                  Baca artikel <span aria-hidden="true">→</span>
+                </span>
               </div>
             </a>
           </li>
