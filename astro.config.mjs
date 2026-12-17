@@ -6,9 +6,13 @@ import sitemap from "@astrojs/sitemap";
 
 // Page or structured data changes, independent of the build date.
 const lastModified = {
-  "/": "2026-12-16T00:00:00+07:00",
+  "/": "2026-12-17",
   "/about": "2026-12-15",
-  "/blog": "2026-12-15",
+  "/blog": "2026-12-17",
+  "/blog/filter-pencarian-website-properti": "2026-12-17",
+  "/blog/alur-booking-paket-wisata": "2026-12-17",
+  "/blog/formulir-landing-page": "2026-12-17",
+  "/blog/integrasi-website-crm": "2026-12-17",
   "/blog/keuntungan-punya-website-bagi-umkm": "2026-12-15",
   "/blog/ui-ux-design-kunci-sukses-aplikasi-mobile": "2026-12-15",
   // serialize() only adds dates to routes that exist in this build.
@@ -18,10 +22,10 @@ const lastModified = {
   "/solusi/aplikasi-pemerintah-daerah": "2026-12-15",
   "/solusi/aplikasi-agritech": "2026-12-15",
   "/solusi/aplikasi-sertifikasi-dan-layanan-publik": "2026-12-15",
-  "/solusi/website-properti": "2026-12-15",
-  "/solusi/aplikasi-travel-dan-booking": "2026-12-16T00:00:00+07:00",
-  "/solusi/landing-page": "2026-12-15",
-  "/solusi/integrasi-api-dan-sistem": "2026-12-16T00:00:00+07:00",
+  "/solusi/website-properti": "2026-12-17",
+  "/solusi/aplikasi-travel-dan-booking": "2026-12-17",
+  "/solusi/landing-page": "2026-12-17",
+  "/solusi/integrasi-api-dan-sistem": "2026-12-17",
   "/blog/menyiapkan-aplikasi-usulan-warga": "2026-12-15",
   "/blog/fitur-aplikasi-pertanian-untuk-kebun": "2026-12-15",
   "/blog/merancang-pencarian-aplikasi-lembaga": "2026-12-15",
