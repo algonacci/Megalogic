@@ -1,6 +1,6 @@
 # Megalogic
 
-> Software house Indonesia yang membuat aplikasi web, aplikasi mobile, dan landing page untuk startup dan bisnis.
+> Software house Indonesia untuk aplikasi web dan mobile berbasis database dengan CRUD.
 
 ## Layanan dan halaman penting
 
@@ -12,6 +12,9 @@
 
 ## Solusi
 
+- [Aplikasi web](https://megalogic.id/solusi/aplikasi-web)
+- [Aplikasi mobile dan Android](https://megalogic.id/solusi/aplikasi-mobile-android)
+- [Sistem informasi dan dashboard](https://megalogic.id/solusi/sistem-informasi-dashboard)
 - [Aplikasi pemerintah daerah](https://megalogic.id/solusi/aplikasi-pemerintah-daerah)
 - [Aplikasi pertanian](https://megalogic.id/solusi/aplikasi-agritech)
 - [Aplikasi mobile untuk lembaga](https://megalogic.id/solusi/aplikasi-sertifikasi-dan-layanan-publik)
@@ -19,6 +22,11 @@
 - [Aplikasi travel dan pemesanan](https://megalogic.id/solusi/aplikasi-travel-dan-booking)
 - [Landing page untuk bisnis](https://megalogic.id/solusi/landing-page)
 - [Integrasi sistem](https://megalogic.id/solusi/integrasi-api-dan-sistem)
+
+## Catatan lintas unit
+
+- Website company profile dan landing page statis: [Bizzagi](https://bizzagi.com/)
+- CRM siap pakai: [Omniflow-CRM](https://omniflow.id/id/modules/xrm)
 
 ## Artikel blog
 

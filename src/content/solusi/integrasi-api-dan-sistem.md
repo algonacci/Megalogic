@@ -21,6 +21,8 @@ faq:
     answer: Siapkan skenario ketika aplikasi tujuan belum menjawab. Sepakati tanda yang dilihat petugas, cara memeriksa apakah data sudah masuk, dan langkah mengirim ulang tanpa membuat catatan ganda.
 ---
 
+Jika Anda mencari CRM siap pakai, bukan proyek integrasi, lihat [Omniflow-CRM](https://omniflow.id/id/modules/xrm).
+
 ## Saat permintaan dari situs masih disalin ke CRM
 
 Seorang calon pembeli mengisi formulir setelah membaca halaman penawaran. Petugas lalu membuka email, mencari judul penawaran yang dimaksud, dan menyalin isian ke catatan penjualan. Jika judul di situs berubah, petugas bisa kesulitan menemukan penawaran yang dilihat calon pembeli kemarin.

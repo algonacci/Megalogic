@@ -24,18 +24,16 @@ const { hasSolutions } = Astro.props;
   <div>
     <h1
       class="text-4xl leading-tight sm:text-5xl sm:leading-tight xl:text-6xl xl:leading-tight font-bold tracking-tight">
-      Aplikasi web dan mobile sesuai alur kerja Anda
+      Software house untuk aplikasi web dan mobile berbasis database
     </h1>
     <p class="text-lg mt-4 text-slate-600 max-w-xl">
-      Megalogic adalah software house di Jakarta Barat. Kami membuat aplikasi
-      sesuai kebutuhan pengguna, seperti kanal usulan warga untuk pemerintah
-      daerah dan katalog tanah untuk agen properti.
+      Megalogic membuat aplikasi web dan mobile untuk mengelola data dengan
+      CRUD dan database. Contoh pekerjaannya adalah kanal usulan warga untuk
+      pemerintah daerah dan katalog tanah untuk agen properti.
     </p>
     <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      {hasSolutions && <Link href="#solusi">Pilih solusi untuk tim Anda</Link>}
-      <Link href="#portfolio" style="outline">
-        Lihat portofolio
-      </Link>
+      <Link href="/contact">Bahas kebutuhan proyek</Link>
+      {hasSolutions && <Link href="#solusi" style="outline">Pilih solusi untuk tim Anda</Link>}
     </div>
   </div>
 </section>

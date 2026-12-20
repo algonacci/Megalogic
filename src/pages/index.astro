@@ -13,7 +13,10 @@ const solutions = await getSolutions();
 const posts = await getPublishedPosts();
 ---
 
-<Layout title="Software House Jakarta untuk Web dan Mobile" lang="id">
+<Layout
+  title="Software House Aplikasi Web dan Mobile Berbasis Database"
+  description="Megalogic adalah software house untuk jasa pembuatan aplikasi web dan mobile berbasis database. Kami membangun sistem CRUD sesuai alur kerja tim Anda."
+  lang="id">
   <Container>
     <Hero hasSolutions={solutions.length > 0} />
     {solutions.length > 0 && (

@@ -16,6 +16,8 @@ faq:
     answer: Siapkan informasi tentang domain, tempat situs dikelola, dan siapa yang menangani publikasi. Tim dapat memeriksa pilihan penempatan di situs lama atau pada subdomain.
 ---
 
+Untuk website company profile atau landing page statis, Megalogic mengarahkan kebutuhan Anda ke [Bizzagi](https://bizzagi.com/).
+
 ## Sambungkan isi promosi dengan pertanyaan pertama
 
 Sebuah usaha mempromosikan paket dekorasi untuk acara di rumah. Orang yang mengikuti tautannya ingin tahu apa yang termasuk dalam paket dan apakah tim bisa datang ke daerahnya. Bila halaman hanya menampilkan galeri seluruh acara, ia harus mencari lagi contoh yang tadi membuatnya tertarik.

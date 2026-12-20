@@ -7,6 +7,7 @@ publishDate: "2026-12-15T09:20:00+07:00"
 category: "Mobile"
 author: "Tim Megalogic"
 tags: ["aplikasi mobile", "desain produk", "pengujian"]
+solution: "aplikasi-mobile-android"
 ---
 
 ![Sketsa pemilihan tanggal dan konfirmasi jadwal di ponsel](/blog/tahapan-pembuatan-aplikasi-mobile.png)
