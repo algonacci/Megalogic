@@ -20,9 +20,9 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
         <Fragment slot="title">Blog Megalogic</Fragment>
         <Fragment slot="desc">Panduan merencanakan website dan aplikasi untuk bisnis Anda.</Fragment>
       </Sectionhead>
-      <ul class="mt-9 grid gap-y-6 divide-y divide-slate-200 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:divide-y-0 lg:grid-cols-3 lg:gap-x-8">
+      <ul class="mt-9 grid gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8">
         {posts.map(({ id, data }, index) => (
-          <li class="min-w-0 pt-6 first:pt-0 sm:pt-0">
+          <li class="min-w-0 border-t border-slate-200 pt-6 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0">
             <a
               href={`/blog/${id}`}
               aria-labelledby={`title-${id}`}
@@ -53,7 +53,7 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
                   />
                 )}
               </div>
-              <h2 id={`title-${id}`} class="mt-2 text-balance text-lg font-bold leading-snug tracking-tight group-hover:text-blue-800 group-focus-visible:text-blue-800 sm:text-xl xl:text-2xl">
+              <h2 id={`title-${id}`} class="mt-2 text-balance text-lg font-bold leading-snug tracking-tight group-hover:text-blue-800 group-focus-visible:text-blue-800 sm:text-xl/7 xl:text-2xl/8">
                 {data.title}
               </h2>
               <p class="clear-both pt-2 text-pretty text-[0.9375rem] leading-6 text-slate-600">{data.snippet}</p>

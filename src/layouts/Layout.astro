@@ -92,19 +92,22 @@ const organization = {
     <main><slot /></main>
     <Footer />
     <style is:global>
-      /* Improve Page speed */
-      /* https://css-tricks.com/almanac/properties/c/content-visibility/ */
-      img {
-        content-visibility: auto;
+      /* Layered so focus-visible utilities still override it, as they did in v3. */
+      @layer base {
+        /* Improve Page speed */
+        /* https://css-tricks.com/almanac/properties/c/content-visibility/ */
+        img {
+          content-visibility: auto;
+        }
+        :is(a, button, summary):focus-visible {
+          outline: 3px solid #1d4ed8;
+          outline-offset: 4px;
+        }
+        body {
+          overflow-wrap: anywhere;
+        }
+        h1, h2 { text-wrap: balance; }
       }
-      :is(a, button, summary):focus-visible {
-        outline: 3px solid #1d4ed8;
-        outline-offset: 4px;
-      }
-      body {
-        overflow-wrap: anywhere;
-      }
-      h1, h2 { text-wrap: balance; }
     </style>
   </body>
 </html>
