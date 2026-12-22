@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import tailwindcss from "@tailwindcss/vite";
 
 // Page or structured data changes, independent of the build date.
 const lastModified = {
@@ -42,8 +43,8 @@ export default defineConfig({
   trailingSlash: "never",
   compressHTML: false,
   build: { inlineStylesheets: "never" },
-  // Lightning CSS rounds prose margins, shifting lines on long articles.
-  vite: { build: { cssMinify: false } },
+  // Lightning CSS (Vite minify and Tailwind optimize) rounds prose margins, shifting lines on long articles.
+  vite: { plugins: [tailwindcss({ optimize: false })], build: { cssMinify: false } },
   image: {
     remotePatterns: [
       { protocol: "https", hostname: "raw.githubusercontent.com", pathname: "/algonacci/Free-CDN/main/**" },
