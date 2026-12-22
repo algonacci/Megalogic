@@ -83,3 +83,5 @@ Berikan cerita enam botol tadi kepada dua rekan. Minta seorang mencoba formulir 
 Catat bagian yang masih harus ditanyakan, isian yang sulit dipahami, dan apakah staf bisa menentukan langkah berikutnya. Satu klik ke WhatsApp hanya menunjukkan bahwa pengunjung membuka jalur percakapan. Untuk mengetahui berapa orang yang benar-benar bertanya, periksa pesan yang diterima tim secara terpisah.
 
 Bawa materi promosi, contoh balasan, dan hasil latihan saat membahas [pembuatan landing page untuk bisnis](/solusi/landing-page). Jika studio hanya ingin mempromosikan foto katalog, Anda sudah punya dasar untuk memilih satu tindakan utama. Bila pembahasan masih menyangkut beberapa paket dengan kebutuhan berbeda, lihat [pilihan konsultasi Megalogic](/pricing) dan gunakan contoh yang paling sulit dijawab sebagai bahan diskusi pertama.
+
+Untuk pengerjaan landing page statis atau website company profile, Megalogic mengarahkan kebutuhan Anda ke [Bizzagi](https://bizzagi.com/).

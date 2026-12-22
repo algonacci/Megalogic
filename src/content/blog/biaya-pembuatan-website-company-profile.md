@@ -13,6 +13,8 @@ tags: ["website", "company profile", "biaya website"]
 
 Biaya pembuatan website company profile bergantung pada materi yang sudah siap, rancangan halaman, fungsi yang perlu dibangun, dan pekerjaan sesudah situs terbit. Megalogic mencantumkan konsultasi lewat chat secara gratis dan konsultasi video seharga Rp150.000. Angka itu berlaku untuk sesi konsultasi. Harga pembuatan website dibahas tersendiri sesuai kebutuhan proyek.
 
+Untuk pengerjaan website company profile dan landing page statis, Megalogic mengarahkan kebutuhan Anda ke [Bizzagi](https://bizzagi.com/).
+
 Cara paling praktis untuk mendapatkan perkiraan yang bisa dibandingkan adalah mengirim contoh isi dan daftar pekerjaan yang sama kepada setiap calon pembuat website. Daftar “Beranda, Tentang Kami, Layanan, Proyek, Kontak” saja masih menyisakan banyak kemungkinan. Satu halaman proyek bisa berupa galeri sederhana atau katalog yang perlu diperbarui oleh beberapa cabang.
 
 ## Mengapa daftar halaman yang sama bisa menghasilkan penawaran berbeda?

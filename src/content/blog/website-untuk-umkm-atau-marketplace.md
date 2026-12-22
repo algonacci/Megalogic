@@ -75,3 +75,5 @@ Untuk barang siap kirim, lihat apakah pembeli bisa memilih variasi yang tepat ta
 Jika Anda memutuskan membuat website, bawa percakapan yang sudah disamarkan serta contoh materi yang selama ini dikirim manual. Tinjau [pilihan evaluasi proyek Megalogic](/pricing) lalu [diskusikan kebutuhan website UMKM](/contact) dengan menunjukkan pekerjaan yang ingin dipermudah.
 
 Anda bisa mulai dari satu halaman contoh suvenir sambil mempertahankan toko barang jadi. Setelah dipakai dalam percakapan penjualan yang sebenarnya, pertanyaan pelanggan berikutnya akan menunjukkan bagian mana yang masih perlu dilengkapi.
+
+Untuk pengerjaan landing page statis atau website company profile, Megalogic mengarahkan kebutuhan Anda ke [Bizzagi](https://bizzagi.com/).
