@@ -26,7 +26,7 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
             <a
               href={`/blog/${id}`}
               aria-labelledby={`title-${id}`}
-              class="group block h-full rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-800 sm:flex sm:flex-col">
+              class="group block h-full rounded-lg focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-800 sm:flex sm:flex-col">
               <div class="flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
                 <span class="font-semibold text-blue-800">{data.category}</span>
                 <span aria-hidden="true">·</span>

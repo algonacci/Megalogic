@@ -14,11 +14,11 @@
     "@astrojs/mdx": "^7.0.8",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/inter": "^4.5.15",
+    "@tailwindcss/postcss": "^4.3.5",
     "astro": "^7.4.13",
     "astro-icon": "^1.2.0",
-    "autoprefixer": "^10.7.1",
     "postcss": "^8.5.35",
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.9",
