@@ -28,12 +28,14 @@
     "svgo": {
       "css-select": "7.0.0",
       "css-what": "8.1.0"
-    }
+    },
+    "postcss-selector-parser": "6.1.6"
   },
   "pnpm": {
     "overrides": {
       "svgo>css-select": "7.0.0",
-      "svgo>css-what": "8.1.0"
+      "svgo>css-what": "8.1.0",
+      "postcss-selector-parser": "6.1.6"
     }
   }
 }
