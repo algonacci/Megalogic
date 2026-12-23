@@ -23,5 +23,17 @@
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.9",
     "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  },
+  "pnpm": {
+    "overrides": {
+      "svgo>css-select": "7.0.0",
+      "svgo>css-what": "8.1.0"
+    }
   }
 }
