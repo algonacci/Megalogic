@@ -67,7 +67,7 @@ const pricing = [
       >
     </Sectionhead>
 
-    <div class="grid lg:grid-cols-3 gap-10 mx-auto max-w-screen-lg mt-12">
+    <div class="grid lg:grid-cols-3 gap-10 mx-auto max-w-(--breakpoint-lg) mt-12">
       {pricing.map((item) => <Pricing plan={item} />)}
     </div>
   </Container>
