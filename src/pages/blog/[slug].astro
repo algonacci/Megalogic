@@ -61,6 +61,7 @@ const schema = {
   title={entry.data.title}
   description={description}
   image={entry.data.image.src}
+  imageAlt={entry.data.image.alt}
   type="article"
   lang="id">
   <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />

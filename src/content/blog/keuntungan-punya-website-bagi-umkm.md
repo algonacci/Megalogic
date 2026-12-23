@@ -4,7 +4,7 @@ title: "Keuntungan Punya Website Bagi UMKM"
 snippet: "Website membantu UMKM menjangkau pelanggan baru, membangun kepercayaan, dan memantau bagaimana orang menemukan produk mereka."
 image:
   {
-    src: "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?&fit=crop&w=430&h=240",
+    src: "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=1200&q=75&auto=format&fit=crop&ar=16:9",
     alt: "Website",
   }
 publishDate: "2023-10-02 13:35"
@@ -13,7 +13,7 @@ author: "Denis Setiawan"
 tags: [umkm, website development]
 ---
 
-![Website](https://images.unsplash.com/photo-1527689368864-3a821dbccc34)
+<p><img src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=1470&amp;q=75&amp;auto=format" alt="Website" width="1470" height="980" /></p>
 
 Dalam era digital yang berkembang pesat, kehadiran online telah menjadi kunci utama dalam mengembangkan bisnis, termasuk bagi Usaha Mikro, Kecil, dan Menengah (UMKM). Membangun dan mengelola website telah menjadi langkah penting dalam memperluas jangkauan, meningkatkan kepercayaan pelanggan, dan meningkatkan pertumbuhan bisnis. Dalam blog ini, kami akan membahas mengapa memiliki website merupakan aset berharga bagi UMKM dan bagaimana hal itu dapat membantu merubah permainan dalam dunia bisnis yang semakin kompetitif.
 
