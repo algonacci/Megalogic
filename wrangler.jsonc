@@ -1,0 +1,14 @@
+{
+  "name": "megalogic",
+  "compatibility_date": "2026-12-23",
+  "routes": [
+    {
+      "pattern": "megalogic.id",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash"
+  }
+}
