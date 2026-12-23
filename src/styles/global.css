@@ -112,4 +112,13 @@
     --tw-prose-th-borders: var(--color-gray-300);
     --tw-prose-td-borders: var(--color-gray-200);
   }
+
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+  }
+  .prose :is(th, td) {
+    min-width: 6.5rem;
+  }
 }
