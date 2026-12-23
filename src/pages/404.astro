@@ -1,0 +1,23 @@
+---
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Link from "@components/ui/link.astro";
+import Layout from "@layouts/Layout.astro";
+---
+
+<Layout
+  title="Halaman tidak ditemukan"
+  description="Halaman yang Anda buka tidak ada di megalogic.id."
+  lang="id"
+  noindex>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">Halaman ini tidak ditemukan</Fragment>
+      <Fragment slot="desc">Alamatnya mungkin salah ketik atau halamannya sudah dipindah.</Fragment>
+    </Sectionhead>
+    <div class="mt-8 mb-16 flex flex-wrap justify-center gap-3">
+      <Link href="/">Ke beranda</Link>
+      <Link href="/contact" style="outline">Hubungi kami</Link>
+    </div>
+  </Container>
+</Layout>

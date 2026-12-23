@@ -10,6 +10,7 @@ export interface Props {
   image?: string;
   type?: "website" | "article";
   lang?: string;
+  noindex?: boolean;
 }
 
 const SITE_NAME = "Megalogic";
@@ -22,6 +23,7 @@ const {
   image = "/opengraph.jpg",
   type = "website",
   lang = "en",
+  noindex = false,
 } = Astro.props;
 
 // Live URLs have no trailing slash (megalogic.id/about), so canonical matches that.
@@ -68,8 +70,8 @@ const organization = {
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
