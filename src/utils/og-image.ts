@@ -1,15 +1,25 @@
-import { readFile } from "node:fs/promises";
-import { imageMetadata } from "astro/assets/utils";
+import { getImage } from "astro:assets";
 
-/** Local images are measured at build time. Unsplash covers carry their crop in the URL (w and ar). */
-export async function ogImageSize(image: string, site: string | URL) {
+const WIDTH = 1200;
+const HEIGHT = 630;
+const covers = import.meta.glob<ImageMetadata>("../../public/{blog,portfolio}/*.{png,webp}", { eager: true, import: "default" });
+
+/** Every share image is a 1200x630 JPEG: local covers are cropped at build time, Unsplash covers through the URL. */
+export async function ogImage(image: string, site: string | URL) {
   const url = new URL(image, site);
-  if (url.origin === new URL(site).origin) {
-    const file = `public${decodeURIComponent(url.pathname)}`;
-    const { width, height } = await imageMetadata(await readFile(file), file);
-    return { width, height };
+  let height = HEIGHT;
+  if (url.hostname === "images.unsplash.com") {
+    const crop = { w: String(WIDTH), h: String(HEIGHT), fit: "crop", fm: "jpg", q: "70" };
+    for (const [key, value] of Object.entries(crop)) url.searchParams.set(key, value);
+    url.searchParams.delete("ar");
+    url.searchParams.delete("auto");
+  } else {
+    const src = covers[`../../public${decodeURIComponent(url.pathname)}`];
+    if (src) {
+      const { src: cropped } = await getImage({ src, width: WIDTH, height: HEIGHT, fit: "cover", format: "jpg", quality: 82 });
+      url.pathname = cropped;
+      height = Math.min(HEIGHT, src.height);
+    }
   }
-  const width = Number(url.searchParams.get("w"));
-  const [x, y] = (url.searchParams.get("ar") ?? "").split(":").map(Number);
-  return width && x && y ? { width, height: Math.round((width * y) / x) } : null;
+  return { url: url.href, width: WIDTH, height };
 }
