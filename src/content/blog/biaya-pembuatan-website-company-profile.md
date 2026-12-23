@@ -9,7 +9,7 @@ author: "Tim Megalogic"
 tags: ["website", "company profile", "biaya website"]
 ---
 
-![Jendela website dan rincian biaya materi, desain, dan perawatan](/blog/biaya-pembuatan-website-company-profile.png)
+<p><img src="/blog/biaya-pembuatan-website-company-profile.png" alt="Jendela website dan rincian biaya materi, desain, dan perawatan" width="1200" height="675" /></p>
 
 Biaya pembuatan website company profile bergantung pada materi yang sudah siap, rancangan halaman, fungsi yang perlu dibangun, dan pekerjaan sesudah situs terbit. Megalogic mencantumkan konsultasi lewat chat secara gratis dan konsultasi video seharga Rp150.000. Angka itu berlaku untuk sesi konsultasi. Harga pembuatan website dibahas tersendiri sesuai kebutuhan proyek.
 

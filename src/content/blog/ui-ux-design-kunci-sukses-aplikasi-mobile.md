@@ -9,7 +9,7 @@ author: "Denis Setiawan"
 tags: [UI/UX]
 ---
 
-![Website](/blog/UI%20UX%20Design.png)
+<p><img src="/blog/UI%20UX%20Design.png" alt="Website" width="1920" height="1080" /></p>
 
 Mobile apps menjadi salah satu bentuk produk digital yang paling cepat berkembang di zaman ini. Setiap tahunnya, jumlah pengguna smartphone semakin meningkat pesat dan mendorong bertambahnya kebutuhan akan aplikasi-aplikasi mobile yang efektif dan user-friendly. Inilah mengapa pentingnya peran UI/UX Design dalam menciptakan aplikasi mobile yang sukses di pasaran. Dalam artikel ini, kita akan membahas kunci-kunci sukses untuk menciptakan aplikasi mobile yang sesuai standar UI/UX Design dan dapat menarik minat pengguna.
 

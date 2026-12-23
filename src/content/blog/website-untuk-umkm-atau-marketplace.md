@@ -9,7 +9,7 @@ author: "Tim Megalogic"
 tags: ["UMKM", "marketplace", "website"]
 ---
 
-![Etalase toko online, tas belanja, dan paket untuk pelanggan UMKM](/blog/website-untuk-umkm-atau-marketplace.png)
+<p><img src="/blog/website-untuk-umkm-atau-marketplace.png" alt="Etalase toko online, tas belanja, dan paket untuk pelanggan UMKM" width="1200" height="675" /></p>
 
 Website untuk UMKM berguna ketika pembeli perlu mengenal usaha, memeriksa contoh pekerjaan, atau mendiskusikan pesanan khusus. Marketplace cocok untuk produk yang bisa dipilih dari katalog lalu langsung dipesan. Jika usaha Anda melayani kedua jenis pembelian itu, bagi peran masing-masing kanal sesuai pertanyaan yang ingin dijawab pelanggan.
 

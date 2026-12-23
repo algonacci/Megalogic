@@ -10,7 +10,7 @@ tags: ["aplikasi mobile", "desain produk", "pengujian"]
 solution: "aplikasi-mobile-android"
 ---
 
-![Sketsa pemilihan tanggal dan konfirmasi jadwal di ponsel](/blog/tahapan-pembuatan-aplikasi-mobile.png)
+<p><img src="/blog/tahapan-pembuatan-aplikasi-mobile.png" alt="Sketsa pemilihan tanggal dan konfirmasi jadwal di ponsel" width="1200" height="675" /></p>
 
 Pembuatan aplikasi mobile untuk bisnis dimulai dengan memilih pekerjaan yang ingin dipermudah, kemudian menguji alur layar, membangun fungsi yang diperlukan, dan mencoba aplikasi bersama pengguna sebelum dirilis. Saat mencari jasa pembuatan aplikasi mobile, bawa contoh pekerjaan nyata beserta keadaan ketika prosesnya gagal. Keduanya membantu tim memperkirakan lingkup pengembangan dan menyepakati cara menilai hasilnya.
 
