@@ -7,7 +7,7 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
 ---
 
 <form
-  action="https://api.web3forms.com/submit"
+  action="/api/contact"
   method="POST"
   id="form"
   class="needs-validation"
@@ -15,7 +15,6 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
   data-sent={t.sent}
   data-failed={t.failed}
   novalidate>
-  <input type="hidden" name="access_key" value="245de0ff-8ee3-4bcc-98b6-10e986d269e6" />
   <input type="checkbox" class="hidden" style="display:none" name="botcheck" />
   <div class="mb-5">
     <label for="name" class="block mb-2 font-medium text-gray-800">{t.name}</label><input
@@ -88,6 +87,7 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
 <script is:inline>
   const form = document.getElementById("form");
   const result = document.getElementById("result");
+  const submit = form.querySelector('[type="submit"]');
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -96,10 +96,6 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
       form.querySelectorAll(":invalid")[0].focus();
       return;
     }
-    const formData = new FormData(form);
-    const object = Object.fromEntries(formData);
-    const json = JSON.stringify(object);
-
     const show = (text, ok) => {
       result.textContent = text;
       result.classList.toggle("text-green-700", ok === true);
@@ -107,17 +103,10 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
     };
     show(form.dataset.sending);
 
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: json,
-    })
-      .then(async (response) => {
-        const { message } = await response.json();
-        if (!response.ok) throw new Error(message);
+    submit.disabled = true;
+    fetch(form.action, { method: "POST", body: new FormData(form) })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         show(form.dataset.sent, true);
         form.reset();
         form.classList.remove("was-validated");
@@ -125,6 +114,9 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
       .catch((error) => {
         console.error(error);
         show(form.dataset.failed, false);
+      })
+      .finally(() => {
+        submit.disabled = false;
       });
   });
 </script>
