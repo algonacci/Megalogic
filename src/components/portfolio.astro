@@ -1,5 +1,11 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import { portfolio } from "../data/portfolio";
+
+// The originals stay in public/ because share banners point at them by URL.
+const files = import.meta.glob<{ default: ImageMetadata }>("../../public/portfolio/*", { eager: true });
+const source = (path: string) => files[`../../public${path}`].default;
 ---
 
 <section id="portfolio" class="mt-16 scroll-mt-8">
@@ -13,11 +19,13 @@ import { portfolio } from "../data/portfolio";
     {Object.values(portfolio).map(({ image, name, alt }) => (
       <li>
         <figure>
-          <img
-            src={image}
+          <Image
+            src={source(image)}
             alt={alt}
-            width="480"
-            height="270"
+            width={960}
+            widths={[480, 960]}
+            sizes="(min-width: 1280px) 395px, (min-width: 768px) 30vw, (min-width: 640px) 45vw, 100vw"
+            format="webp"
             loading="lazy"
             decoding="async"
             class="w-full aspect-video object-contain rounded-lg border border-slate-200"
