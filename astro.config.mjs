@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 // Page or structured data changes, independent of the build date.
 const lastModified = {
   "/": "2026-12-20",
-  "/about": "2026-12-20",
+  "/about": "2026-12-25",
   "/blog": "2026-12-17",
   "/blog/filter-pencarian-website-properti": "2026-12-17",
   "/blog/alur-booking-paket-wisata": "2026-12-17",
@@ -33,8 +33,9 @@ const lastModified = {
   "/blog/menyiapkan-aplikasi-usulan-warga": "2026-12-15",
   "/blog/fitur-aplikasi-pertanian-untuk-kebun": "2026-12-15",
   "/blog/merancang-pencarian-aplikasi-lembaga": "2026-12-15",
-  "/contact": "2026-12-15",
-  "/pricing": "2026-12-15",
+  "/contact": "2026-12-25",
+  "/pricing": "2026-12-25",
+  "/privasi": "2026-12-25",
 };
 
 export default defineConfig({

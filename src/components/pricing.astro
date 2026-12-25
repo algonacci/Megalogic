@@ -21,7 +21,7 @@ const { plan } = Astro.props;
       {
         plan.features.map((item) => (
           <li class="flex items-start gap-3 text-gray-800">
-            <Tick class="w-6 h-6" />
+            <Tick class="w-6 h-6 shrink-0" />
             <span>{item}</span>
           </li>
         ))
@@ -32,7 +32,7 @@ const { plan } = Astro.props;
         block
         style={plan.popular ? "primary" : "outline"}
         target="_blank">
-        {plan.button.text || "Get Started"}
+        {plan.button.text || "Mulai konsultasi"}
       </Link>
     </div>
   </div>

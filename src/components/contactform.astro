@@ -2,8 +2,6 @@
 import Button from "./ui/button.astro";
 ---
 
-<!-- To make this contact form work, create your free access key from https://web3forms.com/
-     Then you will get all form submissions in your email inbox. -->
 <form
   action="https://api.web3forms.com/submit"
   method="POST"
@@ -11,48 +9,55 @@ import Button from "./ui/button.astro";
   class="needs-validation"
   novalidate>
   <input type="hidden" name="access_key" value="245de0ff-8ee3-4bcc-98b6-10e986d269e6" />
-  <!-- Create your free access key from https://web3forms.com/ -->
   <input type="checkbox" class="hidden" style="display:none" name="botcheck" />
   <div class="mb-5">
-    <input
+    <label for="name" class="block mb-2 font-medium text-gray-800">Nama</label><input
+      id="name"
       type="text"
-      placeholder="Full Name"
+      placeholder="Nama Anda"
+      autocomplete="name"
       required
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-hidden focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
+      class="w-full px-4 py-3 border-2 placeholder:text-slate-500 rounded-md outline-hidden focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
       name="name"
     />
-    <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
-      Please provide your full name.
+    <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">
+      Isi nama Anda.
     </div>
   </div>
   <div class="mb-5">
-    <label for="email_address" class="sr-only">Email Address</label><input
+    <label for="email_address" class="block mb-2 font-medium text-gray-800">Email</label><input
       id="email_address"
       type="email"
-      placeholder="Email Address"
+      placeholder="nama@perusahaan.com"
+      autocomplete="email"
       name="email"
       required
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-hidden focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
+      class="w-full px-4 py-3 border-2 placeholder:text-slate-500 rounded-md outline-hidden focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
     />
-    <div class="empty-feedback text-red-400 text-sm mt-1">
-      Please provide your email address.
+    <div class="empty-feedback text-red-700 text-sm mt-1">
+      Isi alamat email agar kami bisa membalas.
     </div>
-    <div class="invalid-feedback text-red-400 text-sm mt-1">
-      Please provide a valid email address.
+    <div class="invalid-feedback text-red-700 text-sm mt-1">
+      Periksa alamat email Anda, contohnya nama@perusahaan.com.
     </div>
   </div>
   <div class="mb-3">
-    <textarea
+    <label for="message" class="block mb-2 font-medium text-gray-800">Pesan</label><textarea
+      id="message"
       name="message"
       required
-      placeholder="Your Message"
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-hidden h-36 focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
+      placeholder="Pekerjaan apa yang ingin dipermudah dan siapa yang mengerjakannya?"
+      class="w-full px-4 py-3 border-2 placeholder:text-slate-500 rounded-md outline-hidden focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100 h-36"
     ></textarea>
-    <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
-      Please enter your message.
+    <div class="empty-feedback invalid-feedback text-red-700 text-sm mt-1">
+      Tulis pesan Anda.
     </div>
   </div>
-  <Button type="submit" size="lg" block>Send Message</Button>
+  <Button type="submit" size="lg" block>Kirim pesan</Button>
+  <p class="mt-3 text-sm text-slate-600">
+    Isi formulir dikirim lewat Web3Forms ke email Megalogic.
+    Baca <a href="/privasi" class="underline underline-offset-4 hover:text-black">kebijakan privasi</a>.
+  </p>
   <div id="result" role="status" class="mt-3 text-center"></div>
 </form>
 
@@ -96,7 +101,7 @@ import Button from "./ui/button.astro";
       result.classList.toggle("text-green-700", ok === true);
       result.classList.toggle("text-red-600", ok === false);
     };
-    show("Sending...");
+    show("Mengirim pesan...");
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -109,13 +114,13 @@ import Button from "./ui/button.astro";
       .then(async (response) => {
         const { message } = await response.json();
         if (!response.ok) throw new Error(message);
-        show("Your message has been sent. We will reply by email.", true);
+        show("Pesan terkirim. Kami akan membalas lewat email.", true);
         form.reset();
         form.classList.remove("was-validated");
       })
       .catch((error) => {
         console.error(error);
-        show("Your message was not sent. Please try again, your text is still here.", false);
+        show("Pesan belum terkirim. Coba kirim lagi, tulisan Anda masih ada di formulir.", false);
       });
   });
 </script>
