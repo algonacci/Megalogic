@@ -1,31 +1,45 @@
 ---
 import Container from "@components/container.astro";
-import { getSolutions } from "@utils/solutions";
+import { getSolutions, type Lang } from "../../i18n";
+import ui from "../../i18n/ui";
 
-const solutions = await getSolutions();
+interface Props {
+  lang: Lang;
+  switchTo: string;
+}
+
+const { lang, switchTo } = Astro.props;
+const other: Lang = lang === "id" ? "en" : "id";
+const t = ui[lang].nav;
+const home = lang === "id" ? "/" : "/en";
+const solutions = await getSolutions(lang);
 const links = [
-  ...(solutions.length ? [{ title: "Solusi", path: "/#solusi" }] : []),
-  { title: "Tentang", path: "/about" },
-  { title: "Biaya konsultasi", path: "/pricing" },
-  { title: "Blog", path: "/blog" },
-  { title: "Kontak", path: "/contact" },
+  ...(solutions.length ? [{ title: t.solutions, path: lang === "id" ? "/#solusi" : "/en#solutions" }] : []),
+  { title: t.about, path: lang === "id" ? "/about" : "/en/about" },
+  { title: t.pricing, path: lang === "id" ? "/pricing" : "/en/pricing" },
+  ...(lang === "id" ? [{ title: t.blog, path: "/blog" }] : []),
+  { title: t.contact, path: lang === "id" ? "/contact" : "/en/contact" },
 ];
 ---
 
 <Container>
-  <header lang="id" class="flex flex-wrap items-center justify-between gap-3 my-5">
-    <a href="/" class="flex min-h-[44px] items-center">
+  <header class="flex flex-wrap items-center gap-x-3 my-5">
+    <a href={home} class="mr-auto flex min-h-[44px] items-center">
       <img src="/BLACK_LOGO.svg" alt="Megalogic" width="200" height="38" class="w-40 sm:w-[200px] h-auto" />
+    </a>
+    <a href={switchTo} hreflang={other} lang={other}
+      class="flex min-h-[44px] items-center whitespace-nowrap px-1 text-slate-700 underline underline-offset-4 hover:text-black lg:order-last lg:px-3">
+      {t.switch}
     </a>
     <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu-links"
       class="peer lg:hidden min-h-[44px] px-3 rounded-sm border border-slate-500 hover:bg-slate-100">
-      Menu
+      {t.menu}
     </button>
-    <nav id="menu-links" aria-label="Utama" class="hidden peer-aria-expanded:block w-full lg:block lg:w-auto">
+    <nav id="menu-links" aria-label={t.label} class="hidden peer-aria-expanded:block w-full lg:block lg:w-auto">
       <ul class="lg:flex lg:gap-3">
         {links.map(({ title, path }) => (
           <li>
-            <a href={path} class="flex items-center min-h-[44px] lg:px-3 text-slate-700 hover:text-black hover:underline">
+            <a href={path} class="flex items-center min-h-[44px] whitespace-nowrap lg:px-3 text-slate-700 hover:text-black hover:underline">
               {title}
             </a>
           </li>

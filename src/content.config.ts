@@ -19,6 +19,21 @@ const solutions = defineCollection({
   }),
 });
 
+const solutionsEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/solutions-en' }),
+  schema: z.object({
+    urlSlug: z.string().regex(/^[a-z0-9-]+$/),
+    title: z.string().max(48),
+    description: z.string().max(155),
+    label: z.string(),
+    intro: z.string(),
+    evidence: z.string(),
+    source: z.object({ label: z.string(), url: z.url() }).optional(),
+    preparation: z.string(),
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })).min(3).max(5),
+  }),
+});
+
 const post = z.object({
   draft: z.boolean(),
   title: z.string(),
@@ -74,6 +89,7 @@ const teamCollection = defineCollection({
 
 export const collections = {
   'solusi': solutions,
+  'solutionsEn': solutionsEn,
   'blog': blogCollection,
   'team': teamCollection,
 };

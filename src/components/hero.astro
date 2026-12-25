@@ -2,7 +2,11 @@
 import { Picture } from "astro:assets";
 import heroImage from "@assets/working-in-office.png";
 import Link from "@components/ui/link.astro";
-const { hasSolutions } = Astro.props;
+import type { Lang } from "../i18n";
+import home from "../i18n/home";
+
+const { hasSolutions, lang } = Astro.props as { hasSolutions: boolean; lang: Lang };
+const t = home[lang];
 ---
 
 <section
@@ -24,16 +28,14 @@ const { hasSolutions } = Astro.props;
   <div>
     <h1
       class="text-4xl leading-tight sm:text-5xl sm:leading-tight xl:text-6xl xl:leading-tight font-bold tracking-tight">
-      Software house untuk aplikasi web dan mobile berbasis database
+      {t.hero.title}
     </h1>
     <p class="text-lg mt-4 text-slate-600 max-w-xl">
-      Megalogic membuat aplikasi web dan mobile untuk mengelola data dengan
-      CRUD dan database. Contoh pekerjaannya adalah kanal usulan warga untuk
-      pemerintah daerah dan katalog tanah untuk agen properti.
+      {t.hero.text}
     </p>
     <div class="mt-6 flex flex-col sm:flex-row gap-3">
-      <Link href="/contact">Bahas kebutuhan proyek</Link>
-      {hasSolutions && <Link href="#solusi" style="outline">Pilih solusi untuk tim Anda</Link>}
+      <Link href={lang === "id" ? "/contact" : "/en/contact"}>{t.hero.contact}</Link>
+      {hasSolutions && <Link href={`#${t.solutions.anchor}`} style="outline">{t.hero.solutions}</Link>}
     </div>
   </div>
 </section>

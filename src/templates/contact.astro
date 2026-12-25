@@ -1,0 +1,48 @@
+---
+import { Icon } from "astro-icon/components";
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Contactform from "@components/contactform.astro";
+import type { Lang } from "../i18n";
+import text from "../i18n/contact";
+import ui from "../i18n/ui";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang];
+---
+
+<Layout title={t.title} description={t.description} lang={lang}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{t.heading}</Fragment>
+      <Fragment slot="desc">{t.intro}</Fragment>
+    </Sectionhead>
+
+    <div class="grid md:grid-cols-2 gap-10 mx-auto max-w-4xl mt-16">
+      <div>
+        <h2 class="font-medium text-2xl text-gray-800">{t.reach}</h2>
+        <p class="text-lg leading-relaxed text-slate-500 mt-3">
+          {t.reachText}
+        </p>
+        <div class="mt-5">
+          <div class="flex items-center mt-2 space-x-2 text-gray-600">
+            <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/map-marker" />
+            <span set:html={t.address} />
+          </div><div class="flex items-center mt-2 space-x-2 text-gray-600">
+            <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/envelope" /><a
+              href="mailto:megalogic.id@gmail.com">megalogic.id@gmail.com</a
+            >
+          </div><div class="flex items-center mt-4 space-x-2 text-gray-600">
+            <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/phone" /><a
+              href={ui[lang].whatsapp.direct}>+62 821-2560-9413 (WhatsApp)</a
+            >
+          </div>
+        </div>
+      </div>
+      <div>
+        <Contactform lang={lang} />
+      </div>
+    </div>
+  </Container>
+</Layout>

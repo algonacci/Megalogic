@@ -1,0 +1,37 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import Pricing from "@components/pricing.astro";
+import type { Lang } from "../i18n";
+import text from "../i18n/pricing";
+import ui from "../i18n/ui";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang];
+const { whatsapp } = ui[lang];
+const links = [whatsapp.consult, whatsapp.video, whatsapp.project];
+const pricing = t.plans.map((plan, i) => ({
+  ...plan,
+  popular: i === 1,
+  button: { text: plan.button, link: links[i] },
+}));
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  image={lang === "en" ? "/opengraph-pricing-en.jpg" : "/opengraph-pricing.jpg"}
+  imageAlt={t.imageAlt}
+  lang={lang}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{t.heading}</Fragment>
+      <Fragment slot="desc">{t.intro}</Fragment>
+    </Sectionhead>
+
+    <div class="grid lg:grid-cols-3 gap-10 lg:gap-y-0 mx-auto max-w-(--breakpoint-lg) mt-12">
+      {pricing.map((item) => <Pricing plan={item} />)}
+    </div>
+  </Container>
+</Layout>

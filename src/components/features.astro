@@ -1,33 +1,20 @@
+---
+import type { Lang } from "../i18n";
+import home from "../i18n/home";
+
+const t = home[(Astro.props as { lang: Lang }).lang].features;
+---
+
 <section id="features" class="scroll-mt-8">
   <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
-    Apa yang perlu dibahas sebelum membuat aplikasi?
+    {t.title}
   </h2>
   <div class="grid md:grid-cols-3 mt-8 gap-8 lg:gap-12">
-    <div>
-      <h3 class="font-semibold text-xl">Pekerjaan pengguna</h3>
-      <p class="text-slate-700 mt-2 leading-relaxed">
-        Tunjukkan satu pekerjaan yang ingin Anda permudah. Megalogic menyesuaikan
-        aplikasi web atau mobile dengan langkah yang dijalani pengguna, misalnya
-        saat warga mengirim usulan dan petugas memeriksa lokasinya.
-      </p>
-    </div>
-    <div>
-      <h3 class="font-semibold text-xl">Integrasi CRM dan CMS</h3>
-      <p class="text-slate-700 mt-2 leading-relaxed">
-        Megalogic mendukung integrasi aplikasi dengan sistem pengelolaan pelanggan
-        (CRM) dan konten (CMS). Bawa contoh data yang saat ini harus disalin
-        staf dari satu sistem ke sistem lain. Untuk CRM siap pakai, lihat
-        <a href="https://omniflow.id/id/modules/xrm" class="text-blue-800 underline underline-offset-4 hover:text-black">Omniflow-CRM</a>.
-      </p>
-    </div>
-    <div>
-      <h3 class="font-semibold text-xl">Ruang lingkup proyek</h3>
-      <p class="text-slate-700 mt-2 leading-relaxed">
-        Mulai dengan evaluasi proyek lewat chat. Untuk membahas analisis
-        terperinci dan dokumen kebutuhan produk, periksa
-        <a href="/pricing" class="text-blue-800 underline underline-offset-4 hover:text-black">pilihan konsultasi video</a>.
-        Biaya pengerjaan proyek dibahas terpisah.
-      </p>
-    </div>
+    {t.items.map((item) => (
+      <div>
+        <h3 class="font-semibold text-xl">{item.title}</h3>
+        <p class="text-slate-700 mt-2 leading-relaxed" set:html={item.text} />
+      </div>
+    ))}
   </div>
 </section>

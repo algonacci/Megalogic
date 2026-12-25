@@ -2,6 +2,8 @@
 import Footer from "@components/footer.astro";
 import Navbar from "@components/navbar/navbar.astro";
 import { ogImage } from "@utils/og-image";
+import { localeOf, pairOf, type Lang } from "../i18n";
+import ui from "../i18n/ui";
 import "../styles/global.css";
 import "@fontsource/inter/variable.css";
 
@@ -11,27 +13,27 @@ export interface Props {
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
-  lang?: string;
+  lang: Lang;
   noindex?: boolean;
 }
 
 const SITE_NAME = "Megalogic";
-const DEFAULT_DESCRIPTION =
-  "Megalogic adalah software house untuk jasa pembuatan aplikasi web dan mobile berbasis database. Kami membangun sistem CRUD sesuai alur kerja tim Anda.";
 
 const {
   title,
-  description = DEFAULT_DESCRIPTION,
-  image = "/opengraph.jpg",
+  description,
+  lang,
+  image = lang === "en" ? "/opengraph-home-en.jpg" : "/opengraph.jpg",
   imageAlt,
   type = "website",
-  lang = "en",
   noindex = false,
 } = Astro.props;
 
 // Live URLs have no trailing slash (megalogic.id/about), so canonical matches that.
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonicalURL = new URL(path, Astro.site).toString();
+const text = ui[lang];
+const pair = noindex ? undefined : await pairOf(path);
 const share = await ogImage(image, Astro.site!);
 const pageTitle = `${title} | ${SITE_NAME}`;
 
@@ -42,7 +44,7 @@ const organization = {
   name: SITE_NAME,
   url: "https://megalogic.id/",
   logo: new URL("/BLACK_LOGO.png", Astro.site).toString(),
-  description: "Software house Indonesia yang membuat aplikasi web dan mobile berbasis database untuk bisnis dan instansi.",
+  description: text.organization.description,
   sameAs: ["https://www.instagram.com/megalogic.id", "https://www.linkedin.com/company/megalogic-id"],
   parentOrganization: {
     "@type": "Organization",
@@ -50,7 +52,7 @@ const organization = {
     name: "Algo Network Indonesia",
     url: "https://algonetwork.id/",
   },
-  knowsAbout: ["Aplikasi web", "Aplikasi mobile", "Database", "CRUD", "Sistem informasi", "Dashboard", "Integrasi CRM dan CMS"],
+  knowsAbout: text.organization.knowsAbout,
   email: "megalogic.id@gmail.com",
   address: {
     "@type": "PostalAddress",
@@ -72,16 +74,25 @@ const organization = {
     <meta name="generator" content={Astro.generator} />
 
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={description ?? text.description} />
     {!noindex && <link rel="canonical" href={canonicalURL} />}
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
+    {pair && (
+      <>
+        <link rel="alternate" hreflang="id" href={new URL(pair.id, Astro.site).href} />
+        <link rel="alternate" hreflang="en" href={new URL(pair.en, Astro.site).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(pair.en, Astro.site).href} />
+      </>
+    )}
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content={localeOf[lang]} />
+    {pair && <meta property="og:locale:alternate" content={localeOf[lang === "id" ? "en" : "id"]} />}
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={description ?? text.description} />
     <meta property="og:image" content={share.url} />
     <meta property="og:image:width" content={String(share.width)} />
     <meta property="og:image:height" content={String(share.height)} />
@@ -90,15 +101,15 @@ const organization = {
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={description ?? text.description} />
     <meta name="twitter:image" content={share.url} />
 
     <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
-    <Navbar />
+    <Navbar lang={lang} switchTo={pair ? pair[lang === "id" ? "en" : "id"] : lang === "id" ? "/en" : "/"} />
     <main><slot /></main>
-    <Footer />
+    <Footer lang={lang} />
     <style is:global>
       /* Layered so focus-visible utilities still override it, as they did in v3. */
       @layer base {
