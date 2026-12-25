@@ -1,0 +1,116 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+
+const link = "text-blue-800 underline underline-offset-4 hover:text-black";
+---
+
+<Layout
+  title="Kebijakan Privasi"
+  description="Data yang diproses saat Anda membuka situs Megalogic dan mengirim formulir kontak, pihak yang terlibat, dan cara memakai hak Anda menurut UU Pelindungan Data Pribadi."
+  lang="id">
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">Kebijakan privasi</Fragment>
+      <Fragment slot="desc">Diperbarui 25 Desember 2026</Fragment>
+    </Sectionhead>
+
+    <article class="mx-auto max-w-3xl mt-12 prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 prose-a:hover:text-black">
+      <p>
+        Halaman ini menjelaskan data apa yang diproses saat Anda membuka
+        megalogic.id dan saat Anda mengirim formulir kontak, siapa saja yang
+        ikut memprosesnya, dan cara meminta data Anda dilihat, diperbaiki, atau
+        dihapus.
+      </p>
+
+      <h2>Pengelola situs</h2>
+      <p>
+        Situs ini dikelola oleh Megalogic, bagian dari Algo Network Indonesia,
+        beralamat di Jl. Letjen S. Parman No. 28, Grogol Petamburan, Jakarta
+        Barat 11470. Pertanyaan tentang data pribadi dapat dikirim ke
+        <a href="mailto:megalogic.id@gmail.com">megalogic.id@gmail.com</a>.
+      </p>
+
+      <h2>Saat Anda membuka situs</h2>
+      <p>
+        Situs ini tidak memiliki akun pengguna, tidak memasang iklan, dan kodenya
+        tidak menyimpan cookie di browser Anda. Seperti situs lain, browser Anda
+        tetap mengirim data teknis ke server yang menyajikan halaman:
+      </p>
+      <ul>
+        <li>
+          <strong>Cloudflare</strong> menyajikan seluruh halaman situs ini.
+          Untuk itu Cloudflare menerima alamat IP, jenis browser, dan alamat
+          halaman yang Anda buka, lalu memakainya untuk mengirim halaman dan
+          menahan lalu lintas yang berbahaya.
+        </li>
+        <li>
+          <strong>Cloudflare Web Analytics</strong> menghitung jumlah kunjungan
+          dan halaman yang paling sering dibuka. Layanan ini tidak memakai
+          cookie. Kami hanya melihat angka gabungan, bukan identitas pengunjung.
+        </li>
+        <li>
+          <strong>Unsplash</strong> menyajikan sebagian gambar sampul di halaman
+          blog. Saat gambar itu dimuat, browser Anda mengirim alamat IP dan
+          jenis browser ke server gambar Unsplash.
+        </li>
+      </ul>
+      <p>
+        Huruf dan gambar lain di situs ini disajikan dari domain megalogic.id
+        sendiri.
+      </p>
+
+      <h2>Saat Anda mengirim formulir kontak</h2>
+      <p>
+        Formulir di <a href="/contact">halaman kontak</a> meminta nama, alamat
+        email, dan pesan. Saat Anda menekan tombol kirim, isian itu dikirim
+        dari browser Anda ke <strong>Web3Forms</strong>, layanan pengiriman
+        formulir, yang meneruskannya ke kotak masuk email Megalogic. Kotak masuk
+        itu memakai <strong>Gmail</strong> dari Google.
+      </p>
+      <p>
+        Kami memakai data itu untuk membaca pertanyaan Anda, membalas lewat
+        email, dan membahas proyek yang Anda ceritakan. Pesan disimpan di kotak
+        masuk email Megalogic, dan Anda dapat meminta pesan itu dihapus.
+      </p>
+      <p>
+        Jika Anda memilih tautan WhatsApp, percakapan berlangsung di WhatsApp
+        dan mengikuti kebijakan privasi WhatsApp.
+      </p>
+
+      <h2>Pihak ketiga yang terlibat</h2>
+      <ul>
+        <li><strong>Cloudflare</strong>: menyajikan halaman dan menghitung kunjungan.</li>
+        <li><strong>Unsplash</strong>: menyajikan sebagian gambar sampul artikel blog.</li>
+        <li><strong>Web3Forms</strong>: meneruskan isi formulir kontak ke email Megalogic.</li>
+        <li><strong>Google (Gmail)</strong>: menyimpan email yang masuk ke Megalogic.</li>
+      </ul>
+      <p>
+        Masing-masing memproses data sesuai kebijakan privasinya sendiri dan
+        servernya bisa berada di luar Indonesia.
+      </p>
+
+      <h2>Hak Anda menurut UU Pelindungan Data Pribadi</h2>
+      <p>
+        Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi
+        memberi Anda hak untuk:
+      </p>
+      <ul>
+        <li>mengetahui untuk apa data Anda dipakai dan siapa yang memprosesnya;</li>
+        <li>melihat dan meminta salinan data Anda yang kami simpan;</li>
+        <li>meminta data yang keliru atau belum lengkap diperbaiki;</li>
+        <li>meminta data Anda dihapus atau pemrosesannya dihentikan;</li>
+        <li>menarik persetujuan yang sudah Anda berikan;</li>
+        <li>mengajukan keberatan atau pengaduan jika data Anda disalahgunakan.</li>
+      </ul>
+
+      <h2>Cara menghubungi kami</h2>
+      <p>
+        Kirim permintaan ke <a href="mailto:megalogic.id@gmail.com">megalogic.id@gmail.com</a>
+        dari alamat email yang Anda pakai di formulir, agar kami bisa
+        menemukan pesan Anda. Sebutkan hak yang ingin Anda gunakan.
+      </p>
+    </article>
+  </Container>
+</Layout>

@@ -8,6 +8,7 @@
 - [Tentang Megalogic](https://megalogic.id/about)
 - [Harga](https://megalogic.id/pricing): Informasi konsultasi dan evaluasi proyek.
 - [Kontak](https://megalogic.id/contact)
+- [Kebijakan privasi](https://megalogic.id/privasi): Data yang diproses saat berkunjung dan mengirim formulir.
 - [Blog](https://megalogic.id/blog)
 
 ## Solusi
