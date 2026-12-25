@@ -1,0 +1,119 @@
+---
+import { render } from "astro:content";
+import Container from "@components/container.astro";
+import Link from "@components/ui/link.astro";
+import Layout from "@layouts/Layout.astro";
+import { getPublishedPosts } from "@utils/posts";
+import { portfolio, portfolioText } from "../data/portfolio";
+import { getSolutions, type Lang } from "../i18n";
+import text from "../i18n/solution";
+import home from "../i18n/home";
+
+type Entry = Awaited<ReturnType<typeof getSolutions>>[number];
+
+const { entry, lang } = Astro.props as { entry: Entry; lang: Lang };
+const t = text[lang];
+const { Content } = await render(entry);
+const { title, description, intro, label, project, evidence, source, preparation, faq } = entry.data;
+const example = { ...portfolio[project], ...portfolioText[lang][project] };
+// The blog is Indonesian only, so the English page does not point to an Indonesian article.
+const guide = lang === "id" ? (await getPublishedPosts()).find((post) => post.data.solution === entry.id) : undefined;
+const homePath = lang === "id" ? "/" : "/en";
+const homeUrl = new URL(homePath, Astro.site).href;
+const url = new URL(entry.path, Astro.site).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: title,
+      serviceType: label,
+      description,
+      url,
+      provider: {
+        "@type": "Organization",
+        "@id": `${new URL("/", Astro.site).href}#organization`,
+        name: "Megalogic",
+        url: new URL("/", Astro.site).href,
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: t.home, item: homeUrl },
+        { "@type": "ListItem", position: 2, name: label, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} image={example.image} lang={lang}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  <Container>
+    <div class="mx-auto max-w-6xl">
+      <nav aria-label={t.breadcrumb} class="my-8 flex flex-wrap items-center gap-x-3 text-sm text-slate-700">
+        <a href={homePath} class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-black">{t.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{label}</span>
+      </nav>
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h1 class="text-4xl font-bold tracking-tight leading-tight sm:text-5xl sm:leading-tight">{title}</h1>
+          <p class="mt-5 text-lg leading-relaxed text-slate-700">{intro}</p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href={lang === "id" ? "/contact" : "/en/contact"}>{t.contact}</Link>
+            <Link href={lang === "id" ? "/pricing" : "/en/pricing"} style="outline">{t.pricing}</Link>
+          </div>
+        </div>
+        <figure>
+          <img src={example.image} alt={example.alt} width={project === "terrafarms" ? 1200 : 1920}
+              height={project === "terrafarms" ? 628 : 1080} fetchpriority="high"
+              class="w-full h-auto rounded-lg border border-slate-200" />
+          <p lang={lang === "en" && "nameLang" in example ? example.nameLang : undefined}
+            class="mt-1 inline-flex items-center min-h-[44px] font-semibold text-slate-800">{example.name}</p>
+          <figcaption class="text-sm leading-relaxed text-slate-700">
+            {evidence}
+            {source && (
+              <a class="block mt-2 text-blue-800 hover:text-black underline underline-offset-4" href={source.url}>
+                {source.label}
+              </a>
+            )}
+          </figcaption>
+        </figure>
+      </div>
+      <div class="mt-14 border-t border-slate-200 pt-10">
+        <article class="mx-auto max-w-3xl prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 prose-a:hover:text-black">
+          <Content />
+          {guide && <p>{t.guide} <a href={`/blog/${guide.id}`}>{guide.data.title}</a>.</p>}
+          <h2>{t.preparation}</h2>
+          <p>{preparation}</p>
+          <p set:html={t.consult} />
+          <p>{t.custom}</p>
+        </article>
+        <section id="faq" class="mt-12 mx-auto max-w-3xl">
+          <h2 class="mb-5 text-2xl font-bold tracking-tight">{t.faq}</h2>
+          {faq.map(({ question, answer }) => (
+            <details class="border-t border-slate-300">
+              <summary class="py-5 cursor-pointer font-semibold hover:text-blue-800">{question}</summary>
+              <p class="pb-6 text-slate-700 leading-relaxed">{answer}</p>
+            </details>
+          ))}
+          <a class="mt-6 inline-flex min-h-[44px] items-center text-blue-800 hover:text-black underline underline-offset-4" href={`${homePath}#${home[lang].solutions.anchor}`}>
+            {t.all}
+          </a>
+        </section>
+      </div>
+    </div>
+  </Container>
+</Layout>

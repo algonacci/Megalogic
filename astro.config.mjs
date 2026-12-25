@@ -7,7 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Page or structured data changes, independent of the build date.
 const lastModified = {
-  "/": "2026-12-20",
+  "/": "2026-12-25",
   "/about": "2026-12-25",
   "/blog": "2026-12-17",
   "/blog/filter-pencarian-website-properti": "2026-12-17",
@@ -36,6 +36,21 @@ const lastModified = {
   "/contact": "2026-12-25",
   "/pricing": "2026-12-25",
   "/privasi": "2026-12-25",
+  "/en": "2026-12-25",
+  "/en/about": "2026-12-25",
+  "/en/pricing": "2026-12-25",
+  "/en/contact": "2026-12-25",
+  "/en/privacy": "2026-12-25",
+  "/en/solutions/web-app-development": "2026-12-25",
+  "/en/solutions/android-app-development": "2026-12-25",
+  "/en/solutions/information-systems-and-dashboards": "2026-12-25",
+  "/en/solutions/api-and-system-integration": "2026-12-25",
+  "/en/solutions/landing-page": "2026-12-25",
+  "/en/solutions/property-website": "2026-12-25",
+  "/en/solutions/local-government-app": "2026-12-25",
+  "/en/solutions/agritech-app": "2026-12-25",
+  "/en/solutions/certification-and-public-service-app": "2026-12-25",
+  "/en/solutions/travel-and-booking-app": "2026-12-25",
 };
 
 export default defineConfig({

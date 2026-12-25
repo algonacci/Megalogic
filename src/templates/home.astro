@@ -1,0 +1,54 @@
+---
+import Container from "@components/container.astro";
+import Cta from "@components/cta.astro";
+import Features from "@components/features.astro";
+import { getPublishedPosts } from "@utils/posts";
+import Hero from "@components/hero.astro";
+import Logos from "@components/logos.astro";
+import Layout from "@layouts/Layout.astro";
+import Portfolio from "@components/portfolio.astro";
+import { getSolutions, type Lang } from "../i18n";
+import home from "../i18n/home";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang];
+const solutions = await getSolutions(lang);
+// The blog is Indonesian only, so English readers do not get a list of Indonesian titles.
+const posts = lang === "id" ? await getPublishedPosts() : [];
+---
+
+<Layout title={t.title} description={t.description} lang={lang}>
+  <Container>
+    <Hero hasSolutions={solutions.length > 0} lang={lang} />
+    {solutions.length > 0 && (
+      <section id={t.solutions.anchor} class="mt-8 mb-20 scroll-mt-8">
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">{t.solutions.title}</h2>
+        <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+          {solutions.map(({ data, path }) => (
+            <li class="border-t border-slate-200">
+              <a href={path} class="group block py-5 focus-visible:outline-offset-4">
+                <h3 class="text-xl font-semibold text-blue-800 underline decoration-1 underline-offset-4 group-hover:text-black">
+                  {data.label}
+                </h3>
+                <p class="mt-2 text-slate-700 leading-relaxed">{data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <Features lang={lang} />
+    <Portfolio lang={lang} />
+    <Logos lang={lang} />
+    <Cta lang={lang} />
+    {posts.length > 0 && (
+      <nav aria-label={t.posts} class="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
+        {posts.slice(0, 8).map((post) => (
+          <a class="text-slate-700 underline underline-offset-4 hover:text-black" href={`/blog/${post.id}`}>
+            {post.data.title}
+          </a>
+        ))}
+      </nav>
+    )}
+  </Container>
+</Layout>

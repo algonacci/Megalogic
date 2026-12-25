@@ -1,0 +1,24 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import type { Lang } from "../i18n";
+import text from "../i18n/privacy";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang];
+---
+
+<Layout title={t.title} description={t.description} lang={lang}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{t.heading}</Fragment>
+      <Fragment slot="desc">{t.updated}</Fragment>
+    </Sectionhead>
+
+    <article
+      class="mx-auto max-w-3xl mt-12 prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 prose-a:hover:text-black"
+      set:html={t.body}
+    />
+  </Container>
+</Layout>

@@ -1,9 +1,13 @@
 ---
 import { Icon } from "astro-icon/components";
+import type { Lang } from "../i18n";
+import home from "../i18n/home";
+
+const { lang } = Astro.props as { lang: Lang };
 ---
 
 <div class="mt-24">
-  <h2 class="text-center text-slate-700">Teknologi yang didukung Megalogic</h2>
+  <h2 class="text-center text-slate-700">{home[lang].logos}</h2>
   <div class="flex gap-8 md:gap-20 items-center justify-center mt-10 flex-wrap">
     <Icon is:inline class="w-auto h-8 md:h-14" name="simple-icons/bootstrap" />
     <Icon is:inline class="w-auto h-8 md:h-14" name="simple-icons/tailwindcss" />

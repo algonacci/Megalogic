@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import { Picture } from "astro:assets";
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import type { Lang } from "../i18n";
+import text from "../i18n/about";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = text[lang];
+const publishedTeamMembers = await getCollection("team", ({ data }) => {
+  return !data.draft && data.publishDate < new Date();
+});
+// Preserve the filename order used by the original collection.
+publishedTeamMembers.sort((a, b) => a.filePath!.localeCompare(b.filePath!));
+---
+
+<Layout title={t.title} description={t.description} lang={lang}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{t.heading}</Fragment>
+      <Fragment slot="desc">{t.intro}</Fragment>
+    </Sectionhead>
+
+    <div class="flex flex-col gap-3 mx-auto max-w-4xl mt-16">
+      <h2 class="font-bold text-3xl text-gray-800">{t.what}</h2>
+      <p class="text-lg leading-relaxed text-slate-700" set:html={t.whatText} />
+      <h2 class="mt-10 font-bold text-3xl text-gray-800">{t.how}</h2>
+      <ul class="text-lg leading-relaxed text-slate-700 list-disc pl-6 space-y-2">
+        {t.howItems.map((item) => <li set:html={item} />)}
+      </ul>
+      <h2 class="mt-10 font-bold text-3xl text-gray-800">{t.team}</h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-10 mx-auto max-w-4xl mt-8">
+      {
+        publishedTeamMembers.map((teamMemberEntry) => (
+          <div class="group">
+            <div class="w-full aspect-square">
+              <Picture
+                src={teamMemberEntry.data.avatar.src}
+                alt={teamMemberEntry.data.avatar.alt}
+                sizes="(max-width: 800px) 100vw, 400px"
+                widths={[200, 400]}
+                width={400}
+                height={400}
+                formats={["avif", "webp"]}
+                fit="cover"
+                position="center"
+                class="w-full rounded-sm transition group-hover:-translate-y-1 group-hover:shadow-xl"
+              />
+            </div>
+
+            <div class="mt-4 text-center">
+              <h3 class="text-lg text-gray-800">{teamMemberEntry.data.name}</h3>
+              <p class="text-sm text-slate-600">
+                {teamMemberEntry.data.title}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Container>
+</Layout>

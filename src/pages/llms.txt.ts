@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
 import { getPublishedPosts } from "@utils/posts";
-import { getSolutions } from "@utils/solutions";
+import { getSolutions } from "../i18n";
 
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
-  const solutions = (await getSolutions()).map(({ id, data }) => `- [${data.label}](${url(`/solusi/${id}`)})`);
+  const solutions = (await getSolutions("id")).map(({ id, data }) => `- [${data.label}](${url(`/solusi/${id}`)})`);
   const posts = (await getPublishedPosts()).map(({ id, data }) => `- [${data.title}](${url(`/blog/${id}`)})`);
   const body = `# Megalogic
 

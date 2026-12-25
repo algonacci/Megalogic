@@ -1,0 +1,10 @@
+---
+import Solution from "../../../templates/solution.astro";
+import { getSolutions } from "../../../i18n";
+
+export async function getStaticPaths() {
+  return (await getSolutions("en")).map((entry) => ({ params: { slug: entry.data.urlSlug }, props: { entry } }));
+}
+---
+
+<Solution entry={Astro.props.entry} lang="en" />
