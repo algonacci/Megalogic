@@ -3,25 +3,26 @@ import { Icon } from "astro-icon/components";
 import Layout from "@layouts/Layout.astro";
 import Container from "@components/container.astro";
 import Sectionhead from "@components/sectionhead.astro";
-import Button from "@components/ui/button.astro";
 import Contactform from "@components/contactform.astro";
 ---
 
 <Layout
   title="Hubungi Tim Megalogic di Jakarta Barat"
-  description="Kirim kebutuhan website atau aplikasi Anda kepada tim Megalogic melalui formulir, email, atau telepon. Lihat alamat kantor kami di Jakarta Barat.">
+  description="Kirim kebutuhan website atau aplikasi Anda kepada tim Megalogic melalui formulir, email, atau telepon. Lihat alamat kantor kami di Jakarta Barat."
+  lang="id">
   <Container>
     <Sectionhead>
-      <Fragment slot="title">Contact</Fragment>
-      <Fragment slot="desc">We are here to help.</Fragment>
+      <Fragment slot="title">Kontak</Fragment>
+      <Fragment slot="desc">Ceritakan kebutuhan website atau aplikasi Anda kepada tim Megalogic.</Fragment>
     </Sectionhead>
 
     <div class="grid md:grid-cols-2 gap-10 mx-auto max-w-4xl mt-16">
       <div>
-        <h2 class="font-medium text-2xl text-gray-800">Contact Megalogic</h2>
+        <h2 class="font-medium text-2xl text-gray-800">Hubungi Megalogic</h2>
         <p class="text-lg leading-relaxed text-slate-500 mt-3">
-          Have something to say? We are here to help. Fill up the form or send
-          email or call phone.
+          Jelaskan pekerjaan yang ingin Anda permudah, siapa yang
+          mengerjakannya, dan bagian yang sering tersendat. Kirim lewat
+          formulir, email, atau WhatsApp.
         </p>
         <div class="mt-5">
           <div class="flex items-center mt-2 space-x-2 text-gray-600">
@@ -36,7 +37,7 @@ import Contactform from "@components/contactform.astro";
             >
           </div><div class="flex items-center mt-4 space-x-2 text-gray-600">
             <Icon is:inline class="text-gray-400 w-7 h-7" name="uil/phone" /><a
-              href="https://wa.me/6282125609413">+62 821-2560-9413 (WhatsApp)</a
+              href="https://wa.me/6282125609413?text=Halo%20Megalogic%2C%20saya%20ingin%20konsultasi%20perihal%20proyek%20web%2Faplikasi%20saya.">+62 821-2560-9413 (WhatsApp)</a
             >
           </div>
         </div>
