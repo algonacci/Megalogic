@@ -63,7 +63,8 @@ export default defineText({
       <p>
         Kami memakai data itu untuk membaca pertanyaan Anda, membalas lewat
         email, dan membahas proyek yang Anda ceritakan. Pesan disimpan di kotak
-        masuk email Megalogic, dan Anda dapat meminta pesan itu dihapus.
+        masuk email Megalogic sampai Anda meminta pesan itu dihapus, dan tidak
+        kami teruskan ke layanan lain.
       </p>
       <p>
         Jika Anda memilih tautan WhatsApp, percakapan berlangsung di WhatsApp
@@ -163,8 +164,9 @@ export default defineText({
       </p>
       <p>
         We use that data to read your question, reply by email, and discuss the
-        project you describe. Messages are kept in the Megalogic email inbox,
-        and you can ask for your message to be deleted.
+        project you describe. Messages stay in the Megalogic email inbox
+        until you ask us to delete them, and we do not forward them to any other
+        service.
       </p>
       <p>
         If you choose a WhatsApp link, the conversation takes place on WhatsApp
