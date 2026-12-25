@@ -1,7 +1,10 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
-import { portfolio } from "../data/portfolio";
+import { portfolio, type Project } from "../data/portfolio";
+import { getSolutions } from "@utils/solutions";
+
+const labels = new Map((await getSolutions()).map(({ id, data }) => [id, data.label]));
 
 // The originals stay in public/ because share banners point at them by URL.
 const files = import.meta.glob<{ default: ImageMetadata }>("../../public/portfolio/*", { eager: true });
@@ -16,7 +19,7 @@ const source = (path: string) => files[`../../public${path}`].default;
     Contoh tampilan web dan aplikasi dari portofolio Megalogic.
   </p>
   <ul class="grid sm:grid-cols-2 md:grid-cols-3 mt-10 gap-x-8 gap-y-10">
-    {Object.values(portfolio).map(({ image, name, alt }) => (
+    {(Object.values(portfolio) as Project[]).map(({ image, name, alt, description, solution }) => (
       <li>
         <figure>
           <Image
@@ -30,10 +33,16 @@ const source = (path: string) => files[`../../public${path}`].default;
             decoding="async"
             class="w-full aspect-video object-contain rounded-lg border border-slate-200"
           />
-          <figcaption class="inline-flex min-h-[44px] items-center font-semibold text-lg text-slate-800">
-            {name}
+          <figcaption>
+            <span class="flex min-h-[44px] items-center font-semibold text-lg text-slate-800">{name}</span>
+            <span class="block text-slate-700 leading-relaxed">{description}</span>
           </figcaption>
         </figure>
+        {solution && (
+          <a href={`/solusi/${solution}`} class="mt-1 inline-flex min-h-[44px] items-center text-blue-800 underline underline-offset-4 hover:text-black">
+            {`Solusi ${labels.get(solution)!.toLowerCase()}`}
+          </a>
+        )}
       </li>
     ))}
   </ul>
