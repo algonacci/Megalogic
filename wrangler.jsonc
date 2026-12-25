@@ -1,5 +1,6 @@
 {
   "name": "megalogic",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-23",
   "routes": [
     {
@@ -9,7 +10,12 @@
   ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/contact"]
+  },
+  // Penerima disimpan sebagai secret CONTACT_TO dan harus terverifikasi di Email Routing.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["form@megalogic.id"] }],
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "2602", "simple": { "limit": 5, "period": 60 } }]
 }

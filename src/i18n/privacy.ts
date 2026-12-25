@@ -56,9 +56,9 @@ export default defineText({
       <p>
         Formulir di <a href="/contact">halaman kontak</a> meminta nama, alamat
         email, dan pesan. Saat Anda menekan tombol kirim, isian itu dikirim
-        dari browser Anda ke <strong>Web3Forms</strong>, layanan pengiriman
-        formulir, yang meneruskannya ke kotak masuk email Megalogic. Kotak masuk
-        itu memakai <strong>Gmail</strong> dari Google.
+        dari browser Anda ke server situs ini di <strong>Cloudflare</strong>,
+        yang meneruskannya ke kotak masuk email Megalogic. Kotak masuk itu
+        memakai <strong>Gmail</strong> dari Google.
       </p>
       <p>
         Kami memakai data itu untuk membaca pertanyaan Anda, membalas lewat
@@ -73,9 +73,8 @@ export default defineText({
 
       <h2>Pihak ketiga yang terlibat</h2>
       <ul>
-        <li><strong>Cloudflare</strong>: menyajikan halaman dan menghitung kunjungan.</li>
+        <li><strong>Cloudflare</strong>: menyajikan halaman, menghitung kunjungan, dan meneruskan isi formulir kontak ke email Megalogic.</li>
         <li><strong>Unsplash</strong>: menyajikan sebagian gambar sampul artikel blog.</li>
-        <li><strong>Web3Forms</strong>: meneruskan isi formulir kontak ke email Megalogic.</li>
         <li><strong>Google (Gmail)</strong>: menyimpan email yang masuk ke Megalogic.</li>
       </ul>
       <p>
@@ -158,9 +157,9 @@ export default defineText({
       <p>
         The form on the <a href="/en/contact">contact page</a> asks for your
         name, email address, and message. When you press send, those entries go
-        from your browser to <strong>Web3Forms</strong>, a form delivery
-        service, which forwards them to the Megalogic email inbox. That inbox
-        runs on <strong>Gmail</strong> from Google.
+        from your browser to this site's server on <strong>Cloudflare</strong>,
+        which forwards them to the Megalogic email inbox. That inbox runs on
+        <strong>Gmail</strong> from Google.
       </p>
       <p>
         We use that data to read your question, reply by email, and discuss the
@@ -175,9 +174,8 @@ export default defineText({
 
       <h2>Third parties involved</h2>
       <ul>
-        <li><strong>Cloudflare</strong>: serves the pages and counts visits.</li>
+        <li><strong>Cloudflare</strong>: serves the pages, counts visits, and forwards contact form entries to the Megalogic email.</li>
         <li><strong>Unsplash</strong>: serves some blog cover images.</li>
-        <li><strong>Web3Forms</strong>: forwards contact form entries to the Megalogic email.</li>
         <li><strong>Google (Gmail)</strong>: stores the email that Megalogic receives.</li>
       </ul>
       <p>
