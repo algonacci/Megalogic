@@ -15,7 +15,7 @@ faq:
     answer: Prepare information about the domain, where the site is hosted, and who handles publishing. The team can review options for placing it on the existing site or on a subdomain.
 ---
 
-For company profile websites or static landing pages, Megalogic refers you to [Bizzagi](https://bizzagi.com/).
+For company profile websites or static landing pages, Megalogic refers you to [Bizzagi](https://bizzagi.com/en).
 
 ## Connect the promotion to the visitor's first question
 

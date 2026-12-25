@@ -22,7 +22,7 @@ const link = "inline-flex min-h-[44px] items-center text-slate-700 underline und
     </nav>
   )}
   <p class="text-center">
-    <a class={link} href="https://algonetwork.id/">{t.network}</a>
+    <a class={link} href={lang === "id" ? "https://algonetwork.id/" : "https://algonetwork.id/en"}>{t.network}</a>
   </p>
   <p class="text-center">
     <a class:list={[link, "text-sm"]} href={lang === "id" ? "/privasi" : "/en/privacy"}>{t.privacy}</a>
