@@ -20,7 +20,7 @@ faq:
     answer: Prepare a scenario where the target app has not responded. Agree on the signal officers will see, how to check whether the data arrived, and the steps to resend it without creating duplicate records.
 ---
 
-If you are looking for a ready-made CRM rather than an integration project, see [Omniflow-CRM](https://omniflow.id/id/modules/xrm).
+If you are looking for a ready-made CRM rather than an integration project, see [Omniflow-CRM](https://omniflow.id/en/modules/xrm).
 
 ## When website inquiries are still copied into the CRM
 

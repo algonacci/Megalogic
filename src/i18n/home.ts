@@ -59,7 +59,7 @@ export default defineText({
         },
         {
           title: "CRM and CMS integration",
-          text: `Megalogic can connect your app to customer management (CRM) and content management (CMS) systems. Bring an example of the data your staff now copy by hand from one system to another. For a ready-made CRM, see <a href="https://omniflow.id/id/modules/xrm" class="${link}">Omniflow-CRM</a>.`,
+          text: `Megalogic can connect your app to customer management (CRM) and content management (CMS) systems. Bring an example of the data your staff now copy by hand from one system to another. For a ready-made CRM, see <a href="https://omniflow.id/en/modules/xrm" class="${link}">Omniflow-CRM</a>.`,
         },
         {
           title: "Project scope",
