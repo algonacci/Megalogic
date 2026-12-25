@@ -1,10 +1,19 @@
 import type { APIRoute } from "astro";
 import { getPublishedPosts } from "@utils/posts";
 import { getSolutions } from "../i18n";
+import about from "../i18n/about";
+import home from "../i18n/home";
+import pricing from "../i18n/pricing";
 
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
   const solutions = (await getSolutions("id")).map(({ id, data }) => `- [${data.label}](${url(`/solusi/${id}`)})`);
+  const english = [
+    { title: home.en.hero.title, path: "/en" },
+    { title: about.en.heading, path: "/en/about" },
+    { title: pricing.en.heading, path: "/en/pricing" },
+    ...(await getSolutions("en")).map(({ data, path }) => ({ title: data.label, path })),
+  ].map(({ title, path }) => `- [${title}](${url(path)})`);
   const posts = (await getPublishedPosts()).map(({ id, data }) => `- [${data.title}](${url(`/blog/${id}`)})`);
   const body = `# Megalogic
 
@@ -22,6 +31,10 @@ export const GET: APIRoute = async ({ site }) => {
 ## Solusi
 
 ${solutions.join("\n")}
+
+## English pages
+
+${english.join("\n")}
 
 ## Catatan lintas unit
 
