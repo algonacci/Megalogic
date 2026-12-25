@@ -23,10 +23,7 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
       <ul class="mt-9 grid gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3 lg:gap-x-8">
         {posts.map(({ id, data }, index) => (
           <li class="min-w-0 border-t border-slate-200 pt-6 first:border-t-0 first:pt-0 sm:border-t-0 sm:pt-0">
-            <a
-              href={`/blog/${id}`}
-              aria-labelledby={`title-${id}`}
-              class="group block h-full rounded-lg focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-800 sm:flex sm:flex-col">
+            <div class="group relative h-full rounded-lg has-[a:focus-visible]:outline-solid has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-blue-800 sm:flex sm:flex-col">
               <div class="flex flex-wrap items-center gap-x-2 text-sm text-slate-600">
                 <span class="font-semibold text-blue-800">{data.category}</span>
                 <span aria-hidden="true">·</span>
@@ -53,8 +50,8 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
                   />
                 )}
               </div>
-              <h2 id={`title-${id}`} class="mt-2 text-balance text-lg font-bold leading-snug tracking-tight group-hover:text-blue-800 group-focus-visible:text-blue-800 sm:text-xl/7 xl:text-2xl/8">
-                {data.title}
+              <h2 class="mt-2 text-balance text-lg font-bold leading-snug tracking-tight group-hover:text-blue-800 group-has-[a:focus-visible]:text-blue-800 sm:text-xl/7 xl:text-2xl/8">
+                <a href={`/blog/${id}`} class="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none">{data.title}</a>
               </h2>
               <p class="clear-both pt-2 text-pretty text-[0.9375rem] leading-6 text-slate-600">{data.snippet}</p>
               <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-sm">
@@ -63,7 +60,7 @@ const covers = import.meta.glob<ImageMetadata>("../../public/blog/*.png", { eage
                   Baca artikel <span aria-hidden="true">→</span>
                 </span>
               </div>
-            </a>
+            </div>
           </li>
         ))}
       </ul>
