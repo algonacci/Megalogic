@@ -22,10 +22,10 @@ const SITE_NAME = "Megalogic";
 const {
   title,
   description,
-  image = "/opengraph.jpg",
+  lang,
+  image = lang === "en" ? "/opengraph-home-en.jpg" : "/opengraph.jpg",
   imageAlt,
   type = "website",
-  lang,
   noindex = false,
 } = Astro.props;
 

@@ -21,7 +21,7 @@ const pricing = t.plans.map((plan, i) => ({
 <Layout
   title={t.title}
   description={t.description}
-  image="/opengraph-pricing.jpg"
+  image={lang === "en" ? "/opengraph-pricing-en.jpg" : "/opengraph-pricing.jpg"}
   imageAlt={t.imageAlt}
   lang={lang}>
   <Container>
