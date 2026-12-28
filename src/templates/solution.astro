@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import ProjectCosts from "@components/ProjectCosts.astro";
 import Container from "@components/container.astro";
 import Link from "@components/ui/link.astro";
 import Layout from "@layouts/Layout.astro";
@@ -95,6 +96,7 @@ const schema = {
       <div class="mt-14 border-t border-slate-200 pt-10">
         <article class="mx-auto max-w-3xl prose prose-lg prose-headings:tracking-tight prose-a:text-blue-800 prose-a:hover:text-black">
           <Content />
+          <ProjectCosts lang={lang} solution={entry.id} />
           {guide && <p>{t.guide} <a href={`/blog/${guide.id}`}>{guide.data.title}</a>.</p>}
           <h2>{t.preparation}</h2>
           <p>{preparation}</p>

@@ -21,7 +21,7 @@ export async function getSolutions(lang: Lang) {
     if (!entry) throw new Error(`Solusi belum diterjemahkan: src/content/solutions-en/${key}.md`);
     if (!entry.body?.trim() || entry.data.faq.length !== data.faq.length || !entry.data.source !== !data.source)
       throw new Error(`Terjemahan solusi tidak setara dengan versi Indonesia: src/content/solutions-en/${key}.md`);
-    return { ...entry, data: { ...entry.data, order: data.order, project: data.project, prices: data.prices }, path: `/en/solutions/${entry.data.urlSlug}` };
+    return { ...entry, data: { ...entry.data, order: data.order, project: data.project }, path: `/en/solutions/${entry.data.urlSlug}` };
   });
 }
 

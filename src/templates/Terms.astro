@@ -1,0 +1,27 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Container from "@components/container.astro";
+import Sectionhead from "@components/sectionhead.astro";
+import type { Lang } from "../i18n";
+import terms from "../i18n/terms";
+
+const { lang } = Astro.props as { lang: Lang };
+const { title, description, image, heading, sections } = terms[lang];
+
+---
+
+<Layout title={title} description={description} image={image} imageAlt={heading} lang={lang}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{heading}</Fragment>
+    </Sectionhead>
+    <article class="mx-auto max-w-3xl mt-12 prose prose-lg prose-headings:tracking-tight">
+      {sections.map(([label, body]) => (
+        <section>
+          <h2>{label}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </article>
+  </Container>
+</Layout>
