@@ -55,6 +55,7 @@ const lastModified = {
 };
 
 export default defineConfig({
+  markdown: { shikiConfig: { theme: "github-dark-default" } },
   site: "https://megalogic.id",
   // Live URLs have no trailing slash; keep sitemap entries consistent with them.
   trailingSlash: "never",
