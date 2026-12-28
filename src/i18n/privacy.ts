@@ -6,7 +6,7 @@ export default defineText({
     description:
       "Data yang diproses saat Anda membuka situs Megalogic dan mengirim formulir, pihak yang terlibat, dan hak Anda menurut UU Pelindungan Data Pribadi.",
     heading: "Kebijakan privasi",
-    updated: "Diperbarui 25 Desember 2026",
+    updated: "Diperbarui 28 Desember 2026",
     body: `
       <p>
         Halaman ini menjelaskan data apa yang diproses saat Anda membuka
@@ -25,9 +25,10 @@ export default defineText({
 
       <h2>Saat Anda membuka situs</h2>
       <p>
-        Situs ini tidak memiliki akun pengguna, tidak memasang iklan, dan kodenya
-        tidak menyimpan cookie di browser Anda. Seperti situs lain, browser Anda
-        tetap mengirim data teknis ke server yang menyajikan halaman:
+        Situs ini tidak memiliki akun pengguna dan tidak memasang iklan. Cookie
+        yang dipasang hanya cookie Google Analytics, dijelaskan di bagian
+        berikutnya. Seperti situs lain, browser Anda mengirim data teknis ke
+        server yang menyajikan halaman:
       </p>
       <ul>
         <li>
@@ -50,6 +51,25 @@ export default defineText({
       <p>
         Huruf dan gambar lain di situs ini disajikan dari domain megalogic.id
         sendiri.
+      </p>
+
+      <h2>Google Analytics dan cookie</h2>
+      <p>
+        Kami memakai <strong>Google Analytics</strong> lewat Google Tag Manager
+        untuk menghitung kunjungan, klik pada tombol kontak, dan formulir yang
+        terkirim. Isi formulir dan pesan WhatsApp Anda tidak dikirim ke layanan
+        ini.
+      </p>
+      <ul>
+        <li>Google Analytics memasang cookie dengan nama berawalan <code>_ga</code> di browser Anda.</li>
+        <li>Data kejadian, seperti kunjungan dan klik, disimpan selama 14 bulan.</li>
+        <li>Fitur iklan Google dimatikan.</li>
+        <li>Pengunjung dari Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss dihitung tanpa cookie analitik.</li>
+      </ul>
+      <p>
+        Jika Anda tidak ingin dihitung, pasang
+        <a href="https://tools.google.com/dlpage/gaoptout">add-on penolakan Google Analytics</a>
+        di browser Anda.
       </p>
 
       <h2>Saat Anda mengirim formulir kontak</h2>
@@ -75,6 +95,7 @@ export default defineText({
       <ul>
         <li><strong>Cloudflare</strong>: menyajikan halaman, menghitung kunjungan, dan meneruskan isi formulir kontak ke email Megalogic.</li>
         <li><strong>Unsplash</strong>: menyajikan sebagian gambar sampul artikel blog.</li>
+        <li><strong>Google (Analytics dan Tag Manager)</strong>: menghitung kunjungan, klik tombol kontak, dan formulir yang terkirim.</li>
         <li><strong>Google (Gmail)</strong>: menyimpan email yang masuk ke Megalogic.</li>
       </ul>
       <p>
@@ -108,7 +129,7 @@ export default defineText({
     description:
       "What data is processed when you visit the Megalogic site or send its form, who is involved, and your rights under Indonesia's Personal Data Protection Law.",
     heading: "Privacy policy",
-    updated: "Updated 25 December 2026",
+    updated: "Updated 28 December 2026",
     body: `
       <p>
         This page explains what data is processed when you visit megalogic.id
@@ -126,9 +147,10 @@ export default defineText({
 
       <h2>When you visit the site</h2>
       <p>
-        This site has no user accounts, shows no ads, and its code does not
-        store cookies in your browser. As with any website, your browser still
-        sends technical data to the servers that deliver the pages:
+        This site has no user accounts and shows no ads. The only cookies it
+        sets are Google Analytics cookies, explained in the next section. As
+        with any website, your browser sends technical data to the servers that
+        deliver the pages:
       </p>
       <ul>
         <li>
@@ -151,6 +173,24 @@ export default defineText({
       <p>
         Fonts and other images on this site are served from the megalogic.id
         domain itself.
+      </p>
+
+      <h2>Google Analytics and cookies</h2>
+      <p>
+        We use <strong>Google Analytics</strong> through Google Tag Manager to
+        count visits, clicks on contact buttons, and sent forms. What you write
+        in the form and your WhatsApp messages are not sent to it.
+      </p>
+      <ul>
+        <li>Google Analytics sets cookies with names starting with <code>_ga</code> in your browser.</li>
+        <li>Event data, such as visits and clicks, is kept for 14 months.</li>
+        <li>Google's advertising features are off.</li>
+        <li>Visitors in the European Economic Area, the UK, and Switzerland are measured without analytics cookies.</li>
+      </ul>
+      <p>
+        If you do not want to be counted, install the
+        <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on</a>
+        in your browser.
       </p>
 
       <h2>When you send the contact form</h2>
@@ -176,6 +216,7 @@ export default defineText({
       <ul>
         <li><strong>Cloudflare</strong>: serves the pages, counts visits, and forwards contact form entries to the Megalogic email.</li>
         <li><strong>Unsplash</strong>: serves some blog cover images.</li>
+        <li><strong>Google (Analytics and Tag Manager)</strong>: counts visits, clicks on contact buttons, and sent forms.</li>
         <li><strong>Google (Gmail)</strong>: stores the email that Megalogic receives.</li>
       </ul>
       <p>

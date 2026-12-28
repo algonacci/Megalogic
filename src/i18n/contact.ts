@@ -10,6 +10,7 @@ export default defineText({
     reach: "Hubungi Megalogic",
     reachText:
       "Jelaskan pekerjaan yang ingin Anda permudah, siapa yang mengerjakannya, dan bagian yang sering tersendat. Kirim lewat formulir, email, atau WhatsApp.",
+    terms: 'Sebelum proyek dimulai, baca <a href="/ketentuan">ketentuan kerja</a> tentang jadwal, garansi bug, dan serah terima.',
     address: "Jl. Letjen S. Parman No.28 <br /> Grogol Petamburan Kota Jakarta Barat <br /> Daerah Khusus Ibukota Jakarta 11470",
   },
   en: {
@@ -21,6 +22,7 @@ export default defineText({
     reach: "Get in touch with Megalogic",
     reachText:
       "Describe the task you want to make easier, who does it, and where it usually gets stuck. Send it through the form, by email, or on WhatsApp.",
+    terms: 'Before a project starts, read our <a href="/en/terms">terms of work</a> on schedule, bug warranty, and handover.',
     address: '<span lang="id">Jl. Letjen S. Parman No.28</span> <br /> <span lang="id">Grogol Petamburan</span>, West Jakarta <br /> Jakarta, Indonesia 11470',
   },
 });
