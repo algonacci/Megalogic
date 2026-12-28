@@ -33,6 +33,10 @@ const link = "inline-flex min-h-[44px] items-center text-slate-700 underline und
     <a class:list={[link, "text-sm"]} href={lang === "id" ? "/privasi" : "/en/privacy"}>{t.privacy}</a>
     <a class:list={[link, "text-sm"]} href={lang === "id" ? "/ketentuan" : "/en/terms"}>{t.terms}</a>
   </p>
+  <p class="flex flex-wrap justify-center gap-x-6">
+    <a class:list={[link, "text-sm"]} href="https://www.instagram.com/megalogic.id" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class:list={[link, "text-sm"]} href="https://www.linkedin.com/company/megalogic-id" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </p>
   {lang === "en" && (
     <p class="text-center">
       <a class:list={[link, "text-sm"]} href="/blog" hreflang="id">{t.blog}</a>
