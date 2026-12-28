@@ -15,6 +15,8 @@ faq:
     answer: The web interface can be designed to fit phone screens. If field work needs the camera or has to keep working when the signal drops, that is discussed separately, including whether a mobile app is a better fit.
   - question: Who updates the data after the app goes live?
     answer: Decide early who manages the data and how changes are recorded. Megalogic can discuss admin pages for staff, with access rights that match their roles.
+  - question: How much does a web app cost?
+    answer: Megalogic does not list a fixed price, because the cost follows the number of workflows, user roles, integrations, and records to move. The first review over chat is free. The Rp150,000 video consultation gives you an analysis and a requirements document to base a quote on.
 ---
 
 ## When should work move into a web app?
@@ -46,6 +48,16 @@ Try the first version with work the team normally does. For example, ask an agen
 Also check what happens when data is incomplete, when two staff members edit the same record, and when a report does not find the rows you expected. Write down the expected result before testing so that fixes can be agreed on clearly.
 
 For more specific examples, see [property websites](/en/solutions/property-website) and [API and system integration](/en/solutions/api-and-system-integration). If you need a mobile app, read [our mobile and Android app solution](/en/solutions/android-app-development).
+
+## What drives the cost of building an app
+
+The cost of a web or mobile app comes from the number of working days, plus third-party costs such as servers and domains. These points change the number of days the most:
+
+- **Workflows and screens.** Each user task brings forms, validation, and a plan for when something fails.
+- **User roles.** Every access limit has to be built and tested.
+- **Platforms.** An Android or iOS version adds testing and store releases on top of the web app.
+- **Integrations and old data.** Existing systems have to be connected, and spreadsheets often need cleaning first.
+- **Upkeep.** Servers, updates, and fixes are paid for repeatedly after launch.
 
 ## Discuss your web app requirements
 

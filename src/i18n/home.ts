@@ -4,7 +4,7 @@ const link = "text-blue-800 underline underline-offset-4 hover:text-black";
 
 export default defineText({
   id: {
-    title: "Software House Aplikasi Web dan Mobile untuk Bisnis",
+    title: "Software House & Jasa Pembuatan Aplikasi Bisnis",
     description:
       "Megalogic adalah software house untuk jasa pembuatan aplikasi web dan mobile berbasis database. Kami membangun sistem CRUD sesuai alur kerja tim Anda.",
     hero: {
@@ -27,7 +27,7 @@ export default defineText({
         },
         {
           title: "Ruang lingkup proyek",
-          text: `Mulai dengan evaluasi proyek lewat chat. Untuk membahas analisis terperinci dan dokumen kebutuhan produk, periksa <a href="/pricing" class="${link}">pilihan konsultasi video</a>. Biaya pengerjaan proyek dibahas terpisah.`,
+          text: `Mulai dengan evaluasi proyek lewat chat. Untuk membahas analisis terperinci dan dokumen kebutuhan produk, periksa <a href="/pricing" class="${link}">pilihan konsultasi video</a>. Biaya pengerjaan proyek dibahas terpisah, dan <a href="/solusi/aplikasi-web#faktor-penentu-biaya-pembuatan-aplikasi" class="${link}">faktor penentunya</a> bisa Anda baca dulu.`,
         },
       ],
     },

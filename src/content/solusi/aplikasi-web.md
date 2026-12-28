@@ -16,6 +16,8 @@ faq:
     answer: Tampilan web dapat dirancang mengikuti lebar layar ponsel. Jika pekerjaan lapangan membutuhkan kamera atau penyimpanan saat sinyal terputus, kebutuhan itu dibahas terpisah, termasuk apakah aplikasi mobile lebih sesuai.
   - question: Siapa yang memperbarui data setelah aplikasi terbit?
     answer: Tentukan pengelola data dan cara perubahan dicatat sejak awal. Megalogic dapat membahas halaman pengelolaan untuk staf dengan hak akses yang sesuai peran mereka.
+  - question: Berapa biaya pembuatan aplikasi web?
+    answer: Megalogic belum mencantumkan harga tetap, karena biayanya mengikuti jumlah alur, peran pengguna, integrasi, dan data yang dipindahkan. Evaluasi awal lewat chat gratis. Konsultasi video Rp150.000 menghasilkan analisis dan dokumen kebutuhan sebagai dasar penawaran.
 ---
 
 ## Kapan pekerjaan sebaiknya dipindahkan ke aplikasi web?
@@ -47,6 +49,18 @@ Coba versi awal dengan pekerjaan yang biasa dilakukan tim. Misalnya, minta seora
 Periksa juga keadaan ketika data belum lengkap, ketika dua staf mengubah catatan yang sama, dan ketika laporan tidak menemukan baris yang diharapkan. Catat hasil yang diharapkan sebelum pengujian agar perbaikannya bisa disepakati dengan jelas.
 
 Untuk contoh penerapan yang lebih spesifik, lihat [website properti](/solusi/website-properti) dan [integrasi API serta sistem](/solusi/integrasi-api-dan-sistem). Jika Anda membutuhkan aplikasi mobile, baca [solusi aplikasi mobile dan Android](/solusi/aplikasi-mobile-android).
+
+## Faktor penentu biaya pembuatan aplikasi
+
+Biaya aplikasi web dan mobile dihitung dari hari kerja, lalu ditambah biaya pihak ketiga seperti server dan domain. Hal berikut paling sering mengubah jumlah harinya:
+
+- **Alur dan layar.** Setiap tugas pengguna membawa formulir, validasi, dan keadaan ketika proses gagal.
+- **Peran pengguna.** Setiap batas akses perlu dibuat dan diuji.
+- **Platform.** Versi Android atau iOS menambah pengujian dan proses rilis di luar aplikasi web.
+- **Integrasi dan data lama.** Sistem yang sudah berjalan perlu disambungkan, dan isi spreadsheet sering perlu dirapikan.
+- **Perawatan.** Server, pembaruan, dan perbaikan dibayar berulang setelah aplikasi terbit.
+
+Lihat [contoh rincian biaya dari hari kerja](/blog/contoh-rincian-biaya-pembuatan-aplikasi-android) untuk cara menghitungnya. Jika bisnis Anda berada di Malang, baca juga [cara kami bekerja dengan tim di sana](/software-house-malang).
 
 ## Bahas kebutuhan aplikasi web Anda
 

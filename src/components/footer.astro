@@ -21,6 +21,11 @@ const link = "inline-flex min-h-[44px] items-center text-slate-700 underline und
       </ul>
     </nav>
   )}
+  {lang === "id" && (
+    <p class="text-center">
+      <a class:list={[link, "text-sm"]} href="/software-house-malang">Software house untuk bisnis di Malang</a>
+    </p>
+  )}
   <p class="text-center">
     <a class={link} href={lang === "id" ? "https://algonetwork.id/" : "https://algonetwork.id/en"}>{t.network}</a>
   </p>

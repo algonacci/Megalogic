@@ -24,6 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
 - [Beranda](https://megalogic.id/): Ringkasan layanan dan portofolio.
 - [Tentang Megalogic](https://megalogic.id/about)
 - [Harga](https://megalogic.id/pricing): Informasi konsultasi dan evaluasi proyek.
+- [Software house untuk bisnis di Malang](https://megalogic.id/software-house-malang): Risiko proyek, faktor biaya, dan cara kerja jarak jauh.
 - [Kontak](https://megalogic.id/contact)
 - [Kebijakan privasi](https://megalogic.id/privasi): Data yang diproses saat berkunjung dan mengirim formulir.
 - [Blog](https://megalogic.id/blog)
