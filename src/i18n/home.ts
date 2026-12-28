@@ -9,11 +9,11 @@ export default defineText({
       "Megalogic adalah software house untuk jasa pembuatan aplikasi web dan mobile berbasis database. Kami membangun sistem CRUD sesuai alur kerja tim Anda.",
     hero: {
       title: "Software house untuk aplikasi web dan mobile berbasis database",
-      text: "Megalogic membuat aplikasi web dan mobile untuk mengelola data dengan CRUD dan database. Contoh pekerjaannya adalah kanal usulan warga untuk pemerintah daerah dan katalog tanah untuk agen properti.",
+      text: "Kami pernah membuat kanal usulan warga untuk pemerintah daerah dan katalog tanah untuk agen properti. Kami menyesuaikan formulir dan alur kerja dengan kebutuhan tiap tim.",
       contact: "Bahas kebutuhan proyek",
-      solutions: "Pilih solusi untuk tim Anda",
+      solutions: "Lihat jenis aplikasi",
     },
-    solutions: { anchor: "solusi", title: "Solusi berdasarkan kebutuhan" },
+    solutions: { anchor: "solusi", title: "Aplikasi yang kami buat" },
     features: {
       title: "Apa yang perlu dibahas sebelum membuat aplikasi?",
       items: [
@@ -45,11 +45,11 @@ export default defineText({
       "Megalogic is a software house that builds database-driven web and mobile apps. We build CRUD systems around the way your team already works.",
     hero: {
       title: "A software house for database-driven web and mobile apps",
-      text: "Megalogic builds web and mobile apps for managing data, with CRUD on top of a database. Examples of our work include a channel for citizen proposals for a local government and a land catalog for a property agent.",
+      text: "We built a portal for residents to submit proposals to their local government and a land catalog for a property agent. We tailor the forms and workflow to each team.",
       contact: "Discuss your project",
-      solutions: "Find a solution for your team",
+      solutions: "Explore app types",
     },
-    solutions: { anchor: "solutions", title: "Solutions by need" },
+    solutions: { anchor: "solutions", title: "Apps we build" },
     features: {
       title: "What should we discuss before building your app?",
       items: [
