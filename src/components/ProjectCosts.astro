@@ -1,0 +1,32 @@
+---
+import { projects, solutions, type Project } from "../i18n/projects";
+import type { Lang } from "../i18n";
+
+const { lang, solution } = Astro.props as { lang: Lang; solution?: string };
+const keys = solution ? solutions[solution] : Object.keys(projects) as Project[];
+const id = lang === "id";
+---
+
+{keys?.length > 0 && (
+  <section class="not-prose mx-auto mt-12 max-w-(--breakpoint-lg)">
+    <h2 class="text-2xl font-bold tracking-tight">{id ? "Contoh biaya pengerjaan" : "Sample project costs"}</h2>
+    <p class="mt-2">{id ? "Harga berlaku untuk bagian pekerjaan yang tercantum. Kami menyusun penawaran untuk proyek lengkap setelah meninjau kebutuhan Anda." : "These prices cover only the work listed. We quote the full project after reviewing your requirements."}</p>
+    <dl class="mt-6 divide-y divide-gray-200 border-y border-gray-200">
+      {keys.map(key => {
+        const item = projects[key];
+        const { name, scope } = item[lang];
+        return (
+          <div class="grid gap-2 py-5 sm:grid-cols-3 sm:gap-6">
+            <dt class="font-semibold">{name}</dt>
+            <dd class="sm:col-span-2">
+              <strong>{id ? "Mulai dari" : "From"} Rp{item.price.toLocaleString(id ? "id-ID" : "en-US")}</strong>
+              <p class="mt-1 text-gray-700">{scope}</p>
+              {key === "profile" && <a href="https://bizzagi.com/" class="text-blue-800 underline">{id ? "Kunjungi Bizzagi" : "Visit Bizzagi"}</a>}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+    <a class="mt-4 inline-block text-blue-800 underline" href={id ? "/ketentuan" : "/en/terms"}>{id ? "Ketentuan layanan" : "Service terms"}</a>
+  </section>
+)}

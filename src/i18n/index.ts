@@ -9,6 +9,7 @@ const pages: Record<string, string> = {
   "/pricing": "/en/pricing",
   "/contact": "/en/contact",
   "/privasi": "/en/privacy",
+  "/ketentuan": "/en/terms",
 };
 
 export async function getSolutions(lang: Lang) {

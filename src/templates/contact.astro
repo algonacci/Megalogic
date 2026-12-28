@@ -39,6 +39,10 @@ const t = text[lang];
             >
           </div>
         </div>
+        <p
+          class="mt-6 leading-relaxed text-slate-700 [&_a]:text-blue-800 [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-black"
+          set:html={t.terms}
+        />
       </div>
       <div>
         <Contactform lang={lang} />

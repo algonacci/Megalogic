@@ -111,6 +111,7 @@ const organization = {
     <main><slot /></main>
     <Footer lang={lang} />
     <script>
+      import "../lib/pageSetup";
       import { track } from "../lib/pageEvents";
       document.addEventListener("form:sent", (event) => track("form_submit", { form_name: (event as CustomEvent<string>).detail }));
     </script>

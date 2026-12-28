@@ -29,8 +29,9 @@ const link = "inline-flex min-h-[44px] items-center text-slate-700 underline und
   <p class="text-center">
     <a class={link} href={lang === "id" ? "https://algonetwork.id/" : "https://algonetwork.id/en"}>{t.network}</a>
   </p>
-  <p class="text-center">
+  <p class="flex flex-wrap justify-center gap-x-6">
     <a class:list={[link, "text-sm"]} href={lang === "id" ? "/privasi" : "/en/privacy"}>{t.privacy}</a>
+    <a class:list={[link, "text-sm"]} href={lang === "id" ? "/ketentuan" : "/en/terms"}>{t.terms}</a>
   </p>
   {lang === "en" && (
     <p class="text-center">

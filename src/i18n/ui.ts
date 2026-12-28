@@ -15,7 +15,7 @@ export default defineText({
       menu: "Menu",
       solutions: "Solusi",
       about: "Tentang",
-      pricing: "Biaya konsultasi",
+      pricing: "Harga",
       blog: "Blog",
       contact: "Kontak",
       switch: "English",
@@ -24,6 +24,7 @@ export default defineText({
       solutions: "Solusi Megalogic",
       network: "Bagian dari Algo Network Indonesia",
       privacy: "Kebijakan privasi",
+      terms: "Ketentuan kerja",
       blog: "Blog",
     },
     whatsapp: {
@@ -67,7 +68,7 @@ export default defineText({
       menu: "Menu",
       solutions: "Solutions",
       about: "About",
-      pricing: "Consultation fees",
+      pricing: "Pricing",
       blog: "Blog",
       contact: "Contact",
       switch: "Indonesia",
@@ -76,6 +77,7 @@ export default defineText({
       solutions: "Megalogic solutions",
       network: "Part of Algo Network Indonesia",
       privacy: "Privacy policy",
+      terms: "Terms of work",
       blog: "Blog (articles in Indonesian)",
     },
     whatsapp: {
