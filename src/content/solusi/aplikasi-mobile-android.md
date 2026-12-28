@@ -51,4 +51,4 @@ Uji juga perubahan data dari sisi staf. Misalnya, seorang petugas mengubah statu
 
 Untuk penerapan yang lebih spesifik, baca [aplikasi mobile untuk lembaga](/solusi/aplikasi-sertifikasi-dan-layanan-publik) dan [aplikasi travel serta pemesanan](/solusi/aplikasi-travel-dan-booking). Panduan [tahapan pembuatan aplikasi mobile](/blog/tahapan-pembuatan-aplikasi-mobile) dapat membantu Anda menyiapkan bahan diskusi.
 
-Siapkan satu tugas, daftar perangkat, dan contoh data. [Hubungi tim Megalogic](/contact) untuk membahas kebutuhan aplikasi mobile atau Android Anda. [Pilihan konsultasi dan biaya](/pricing) tersedia jika Anda memerlukan analisis tertulis.
+Sebelum meminta penawaran, baca [faktor penentu biaya pembuatan aplikasi](/solusi/aplikasi-web#faktor-penentu-biaya-pembuatan-aplikasi). Siapkan satu tugas, daftar perangkat, dan contoh data. [Hubungi tim Megalogic](/contact) untuk membahas kebutuhan aplikasi mobile atau Android Anda. [Pilihan konsultasi dan biaya](/pricing) tersedia jika Anda memerlukan analisis tertulis.

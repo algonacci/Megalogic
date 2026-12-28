@@ -7,7 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Page or structured data changes, independent of the build date.
 const lastModified = {
-  "/": "2026-12-25",
+  "/": "2026-12-28",
+  "/software-house-malang": "2026-12-28",
   "/about": "2026-12-25",
   "/blog": "2026-12-17",
   "/blog/filter-pencarian-website-properti": "2026-12-17",
@@ -27,8 +28,8 @@ const lastModified = {
   "/solusi/aplikasi-travel-dan-booking": "2026-12-17",
   "/solusi/landing-page": "2026-12-20",
   "/solusi/integrasi-api-dan-sistem": "2026-12-20",
-  "/solusi/aplikasi-web": "2026-12-20",
-  "/solusi/aplikasi-mobile-android": "2026-12-20",
+  "/solusi/aplikasi-web": "2026-12-28",
+  "/solusi/aplikasi-mobile-android": "2026-12-28",
   "/solusi/sistem-informasi-dashboard": "2026-12-20",
   "/blog/menyiapkan-aplikasi-usulan-warga": "2026-12-15",
   "/blog/fitur-aplikasi-pertanian-untuk-kebun": "2026-12-15",
@@ -41,7 +42,7 @@ const lastModified = {
   "/en/pricing": "2026-12-25",
   "/en/contact": "2026-12-25",
   "/en/privacy": "2026-12-25",
-  "/en/solutions/web-app-development": "2026-12-25",
+  "/en/solutions/web-app-development": "2026-12-28",
   "/en/solutions/android-app-development": "2026-12-25",
   "/en/solutions/information-systems-and-dashboards": "2026-12-25",
   "/en/solutions/api-and-system-integration": "2026-12-25",

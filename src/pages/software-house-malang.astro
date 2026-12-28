@@ -1,0 +1,203 @@
+---
+import Container from "@components/container.astro";
+import Cta from "@components/cta.astro";
+import Link from "@components/ui/link.astro";
+import Layout from "@layouts/Layout.astro";
+import { portfolio, portfolioText } from "../data/portfolio";
+import ui from "../i18n/ui";
+
+const title = "Software House Malang untuk Aplikasi Bisnis";
+const description =
+  "Cari software house untuk bisnis di Malang? Lihat cara Megalogic menjaga jadwal, pengujian, dan serah terima, serta faktor biaya aplikasi web dan mobile.";
+const { whatsapp } = ui.id;
+
+const risks = [
+  {
+    name: "Jadwal meleset",
+    ours: "Kebutuhan ditulis dulu dalam dokumen kebutuhan produk (PRD). Ruang lingkup dan harga disepakati sebelum pengerjaan, lalu satu manajer proyek menunjukkan kemajuannya kepada Anda.",
+    ask: "Minta tanggal untuk setiap tahap, serta aturan tertulis bila ada permintaan tambahan.",
+  },
+  {
+    name: "Bug muncul setelah rilis",
+    ours: "Untuk Proyek Khusus tersedia dukungan telepon 24/7 dan SLA uptime 99,99%.",
+    ask: "Sepakati siapa yang menguji, berapa lama masa perbaikan, dan bug apa yang masuk ke dalamnya.",
+  },
+  {
+    name: "Sulit pindah pengembang",
+    ours: "Ruang lingkup disepakati sebelum pekerjaan berjalan, jadi hak atas source code, akun, dan isi dokumentasi bisa ditulis di tahap itu.",
+    ask: "Daftarkan domain, server, dan akun toko aplikasi atas nama perusahaan Anda. Tulis penyerahan source code sebagai syarat termin terakhir.",
+  },
+];
+
+const factors = [
+  ["Jumlah alur dan layar", "Setiap tugas pengguna membawa formulir, validasi, dan keadaan gagal", "Satu alur yang paling sering dikerjakan tim"],
+  ["Peran dan hak akses", "Setiap peran perlu aturan dan pengujian sendiri", "Daftar siapa boleh melihat dan mengubah apa"],
+  ["Web, Android, atau iOS", "Setiap platform menambah pengujian dan proses rilis", "Perangkat yang benar-benar dipakai pengguna"],
+  ["Integrasi", "Sistem lama, pembayaran, atau CRM perlu disambungkan dan diuji", "Dokumentasi API atau contoh data"],
+  ["Pemindahan data", "Isi spreadsheet sering perlu dirapikan dulu", "Salinan berkas dengan nama yang disamarkan"],
+  ["Server dan perawatan", "Dibayar berulang setelah aplikasi terbit", "Perkiraan jumlah pengguna dan jam pemakaian"],
+];
+
+const examples = (["emas", "scoppi", "lppom"] as const).map((key) => ({ ...portfolio[key], ...portfolioText.id[key] }));
+
+const faq = [
+  {
+    question: "Berapa biaya pembuatan aplikasi web?",
+    answer:
+      "Megalogic belum mencantumkan harga tetap, karena biayanya mengikuti ruang lingkup. Evaluasi awal lewat chat gratis. Konsultasi video Rp150.000 menghasilkan analisis dan dokumen kebutuhan yang bisa dipakai untuk membandingkan penawaran.",
+  },
+  {
+    question: "Apakah Megalogic punya kantor di Malang?",
+    answer:
+      "Belum. Kantor kami berada di Jakarta Barat. Konsultasi untuk bisnis di Malang berjalan lewat WhatsApp dan panggilan video. Beri tahu kami sejak awal bila ada tahap yang membutuhkan pertemuan langsung.",
+  },
+  {
+    question: "Berapa lama pembuatan aplikasi?",
+    answer:
+      "Lamanya bergantung pada jumlah alur, peran pengguna, dan integrasi. Perkiraan waktu dibuat setelah dokumen kebutuhan disepakati, termasuk waktu yang Anda perlukan untuk memeriksa hasilnya.",
+  },
+  {
+    question: "Apa yang perlu disiapkan sebelum konsultasi?",
+    answer:
+      "Siapkan satu pekerjaan yang ingin dipermudah, contoh data yang dipakai sekarang, dan daftar orang yang akan memakai aplikasinya. Samarkan data pribadi sebelum dikirim.",
+  },
+];
+
+const home = new URL("/", Astro.site).href;
+const url = new URL("/software-house-malang", Astro.site).href;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${url}#service`,
+      name: title,
+      serviceType: "Pembuatan aplikasi web dan mobile",
+      description,
+      url,
+      areaServed: { "@type": "City", name: "Malang" },
+      provider: { "@id": `${home}#organization` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Beranda", item: home },
+        { "@type": "ListItem", position: 2, name: "Software house Malang", item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: faq.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
+const link = "text-blue-800 underline underline-offset-4 hover:text-black";
+---
+
+<Layout title={title} description={description} image="/opengraph-malang.jpg" lang="id">
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />
+  <Container>
+    <div class="mx-auto max-w-6xl">
+      <nav aria-label="Jejak halaman" class="my-8 flex flex-wrap items-center gap-x-3 text-sm text-slate-700">
+        <a href="/" class="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-black">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Software house Malang</span>
+      </nav>
+
+      <h1 class="max-w-4xl text-4xl font-bold tracking-tight leading-tight sm:text-5xl sm:leading-tight">Software house untuk bisnis di Malang</h1>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-700">
+        Megalogic menyediakan jasa pembuatan aplikasi web dan mobile berbasis database. Kami bekerja dari Jakarta Barat dan mendampingi tim di Malang lewat WhatsApp serta panggilan video.
+      </p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <Link href={whatsapp.consult} target="_blank" rel="noopener noreferrer">Evaluasi proyek gratis</Link>
+        <Link href="#biaya" style="outline">Lihat faktor biaya</Link>
+      </div>
+
+      <section class="mt-20">
+        <h2 class="max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">Tiga risiko yang perlu dibereskan sebelum kontrak</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-slate-700">
+          Pertanyaan di kolom kanan berlaku untuk semua pengembang yang Anda bandingkan, termasuk kami.
+        </p>
+        <div class="mt-8 border-b border-slate-200">
+          {risks.map(({ name, ours, ask }) => (
+            <div class="grid gap-x-10 gap-y-4 border-t border-slate-200 py-7 lg:grid-cols-[1fr_1.4fr_1.4fr]">
+              <h3 class="text-xl font-semibold">{name}</h3>
+              <div>
+                <p class="font-semibold">Di Megalogic</p>
+                <p class="mt-1 leading-relaxed text-slate-700">{ours}</p>
+              </div>
+              <div>
+                <p class="font-semibold">Yang perlu Anda minta</p>
+                <p class="mt-1 leading-relaxed text-slate-700">{ask}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="mt-5 leading-relaxed text-slate-700">
+          Kalimat pasalnya bisa disalin dari <a class={link} href="/blog/contoh-surat-perjanjian-pembuatan-aplikasi">contoh surat perjanjian pembuatan aplikasi</a>.
+        </p>
+      </section>
+
+      <section id="biaya" class="mt-20 scroll-mt-8">
+        <h2 class="max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">Faktor penentu biaya pembuatan aplikasi web dan mobile</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-slate-700">
+          Biaya dihitung dari hari kerja yang dibutuhkan, lalu ditambah biaya pihak ketiga. Enam hal ini paling banyak mengubah jumlah harinya.
+        </p>
+        <div class="mt-8 overflow-x-auto" tabindex="0" role="region" aria-label="Tabel faktor biaya pembuatan aplikasi">
+          <table class="w-full min-w-[640px] text-left">
+            <thead>
+              <tr class="border-b-2 border-slate-900">
+                <th scope="col" class="py-3 pr-6">Faktor</th>
+                <th scope="col" class="py-3 pr-6">Yang menambah pekerjaan</th>
+                <th scope="col" class="py-3">Yang bisa Anda siapkan</th>
+              </tr>
+            </thead>
+            <tbody>
+              {factors.map(([name, adds, prepare]) => (
+                <tr class="border-b border-slate-200 align-top">
+                  <th scope="row" class="py-4 pr-6 font-semibold">{name}</th>
+                  <td class="py-4 pr-6 text-slate-700">{adds}</td>
+                  <td class="py-4 text-slate-700">{prepare}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-5 max-w-3xl leading-relaxed text-slate-700">
+          Lihat <a class={link} href="/blog/contoh-rincian-biaya-pembuatan-aplikasi-android">contoh hitungan hari kerja dan totalnya</a>, atau baca <a class={link} href="/pricing">biaya konsultasi Megalogic</a>.
+        </p>
+      </section>
+
+      <section class="mt-20">
+        <h2 class="max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">Contoh pekerjaan kami</h2>
+        <ul class="mt-6 border-b border-slate-200">
+          {examples.map(({ name, description, solution }) => (
+            <li class="grid gap-x-10 gap-y-2 border-t border-slate-200 py-5 md:grid-cols-[1fr_2.8fr]">
+              <a class={`${link} text-lg font-semibold`} href={`/solusi/${solution}`}>{name}</a>
+              <p class="leading-relaxed text-slate-700">{description}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-5 max-w-3xl leading-relaxed text-slate-700">
+          Rincian layanan ada di <a class={link} href="/solusi/aplikasi-web">jasa pembuatan aplikasi web</a> dan <a class={link} href="/solusi/aplikasi-mobile-android">aplikasi mobile dan Android</a>. Untuk website company profile, kami mengarahkan Anda ke <a class={link} href="https://bizzagi.com/services/company-profile-website">Bizzagi</a>.
+        </p>
+      </section>
+
+      <section id="faq" class="mt-20 max-w-3xl">
+        <h2 class="mb-5 text-3xl font-bold tracking-tight">Pertanyaan sebelum memilih software house</h2>
+        {faq.map(({ question, answer }) => (
+          <details class="border-t border-slate-300">
+            <summary class="py-5 cursor-pointer font-semibold hover:text-blue-800">{question}</summary>
+            <p class="pb-6 text-slate-700 leading-relaxed">{answer}</p>
+          </details>
+        ))}
+      </section>
+    </div>
+    <Cta lang="id" />
+  </Container>
+</Layout>
