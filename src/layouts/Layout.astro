@@ -110,6 +110,10 @@ const organization = {
     <Navbar lang={lang} switchTo={pair ? pair[lang === "id" ? "en" : "id"] : lang === "id" ? "/en" : "/"} />
     <main><slot /></main>
     <Footer lang={lang} />
+    <script>
+      import { track } from "../lib/pageEvents";
+      document.addEventListener("form:sent", (event) => track("form_submit", { form_name: (event as CustomEvent<string>).detail }));
+    </script>
     <style is:global>
       /* Layered so focus-visible utilities still override it, as they did in v3. */
       @layer base {

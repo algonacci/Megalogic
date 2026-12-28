@@ -108,6 +108,7 @@ const t = ui[(Astro.props as { lang: Lang }).lang].form;
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         show(form.dataset.sent, true);
+        form.dispatchEvent(new CustomEvent("form:sent", { bubbles: true, detail: "contact" }));
         form.reset();
         form.classList.remove("was-validated");
       })
